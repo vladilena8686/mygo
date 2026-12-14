@@ -1,0 +1,34 @@
+{
+  "skill": "graduated-hints",
+  "cases": [
+    {
+      "id": "level-one-has-no-coordinate",
+      "input": {
+        "level": 1
+      },
+      "expect": {
+        "contains_answer_coord": false
+      }
+    },
+    {
+      "id": "level-three-is-specific",
+      "input": {
+        "level": 3
+      },
+      "expect": {
+        "contains_answer_coord": true
+      }
+    },
+    {
+      "id": "hint-use-is-recorded",
+      "input": {
+        "hint_level": 2,
+        "correct": true
+      },
+      "expect": {
+        "evidence_kind": "hint_completed",
+        "counts_as_independent": false
+      }
+    }
+  ]
+}

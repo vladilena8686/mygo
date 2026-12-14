@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1120" width="1800" height="1120" font-family="Microsoft YaHei,'PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a8aa0"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c25b5b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1120" fill="#f4f6fa"/>
+  <rect x="0" y="0" width="1800" height="96" fill="#14213d"/>
+  <text x="60" y="48" font-size="33" font-weight="700" fill="#ffffff">LLM 棋盘 · LLM Go Board — 项目整体架构图</text>
+  <text x="60" y="78" font-size="16.5" fill="#b9c6dc">LLM 可操作的围棋对弈 / 评测 / 教学一体化平台　·　SGF 即真相　·　一服务多盘　·　确定性内核 + LLM 决策 + KataGo 证据</text>
+  <text x="1735" y="48" font-size="15" fill="#8fb0e8" text-anchor="end">serve.py :8765</text>
+  <text x="1735" y="74" font-size="14" fill="#6d84a8" text-anchor="end">纯标准库核心 · 零第三方依赖</text>
+
+  <!-- ===== Layer 1 actors ===== -->
+  <rect x="50" y="112" width="1700" height="92" rx="14" fill="#ffffff" stroke="#d7dee8" stroke-width="1.5"/>
+  <text x="72" y="138" font-size="17" font-weight="700" fill="#33507a">① 使用者 / 外部智能体</text>
+  <g font-size="16" fill="#22304a">
+    <rect x="70"  y="148" width="316" height="46" rx="9" fill="#eef3fa" stroke="#c9d8ec"/><text x="86"  y="176"><tspan font-weight="700">人类用户</tspan> — 浏览器 GUI / 桌面版</text>
+    <rect x="406" y="148" width="316" height="46" rx="9" fill="#eef3fa" stroke="#c9d8ec"/><text x="422" y="176"><tspan font-weight="700">LLM 棋手 ×N</tspan> — 外部 Harness</text>
+    <rect x="742" y="148" width="330" height="46" rx="9" fill="#eef3fa" stroke="#c9d8ec"/><text x="758" y="176"><tspan font-weight="700">API 模型棋手</tspan> — DeepSeek / OpenCode Go</text>
+    <rect x="1092" y="148" width="316" height="46" rx="9" fill="#eef3fa" stroke="#c9d8ec"/><text x="1108" y="176"><tspan font-weight="700">裁判</tspan> — 本机撤回 / 终止 / 喊停</text>
+    <rect x="1428" y="148" width="302" height="46" rx="9" fill="#eef3fa" stroke="#c9d8ec"/><text x="1444" y="176"><tspan font-weight="700">外部执行者</tspan> — 教练 / 课程任务</text>
+  </g>
+
+  <line x1="300" y1="204" x2="300" y2="226" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="900" y1="204" x2="900" y2="226" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1500" y1="204" x2="1500" y2="226" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="912" y="219" font-size="13" fill="#7a8aa0">HTTP / CLI 调用</text>
+
+  <!-- ===== Layer 2 entry ===== -->
+  <rect x="50" y="228" width="1700" height="102" rx="14" fill="#ffffff" stroke="#d7dee8" stroke-width="1.5"/>
+  <text x="72" y="254" font-size="17" font-weight="700" fill="#33507a">② 接入层</text>
+  <g>
+    <rect x="70"  y="264" width="404" height="56" rx="9" fill="#e7f6ec" stroke="#a9d8bc"/>
+    <text x="88" y="288" font-size="16.5" font-weight="700" fill="#1d4d2e">serve.py</text>
+    <text x="88" y="310" font-size="13.5" fill="#4a6b55">HTTP 服务 :8765 · 多盘 Hub · --daemon / --stop</text>
+    <rect x="494" y="264" width="404" height="56" rx="9" fill="#e7f6ec" stroke="#a9d8bc"/>
+    <text x="512" y="288" font-size="16.5" font-weight="700" fill="#1d4d2e">board.py（CLI）</text>
+    <text x="512" y="310" font-size="13.5" fill="#4a6b55">observe / wait / move · --game / --token / --if-version</text>
+    <rect x="918" y="264" width="404" height="56" rx="9" fill="#e7f6ec" stroke="#a9d8bc"/>
+    <text x="936" y="288" font-size="16.5" font-weight="700" fill="#1d4d2e">desktop.py / GoStudio.exe</text>
+    <text x="936" y="310" font-size="13.5" fill="#4a6b55">桌面壳 · 复用已有服务或拉起本机服务</text>
+    <rect x="1342" y="264" width="388" height="56" rx="9" fill="#e7f6ec" stroke="#a9d8bc"/>
+    <text x="1360" y="288" font-size="16.5" font-weight="700" fill="#1d4d2e">web/tournament.html</text>
+    <text x="1360" y="310" font-size="13.5" fill="#4a6b55">六席棋会 · 离线单文件 · 不经服务与模型</text>
+  </g>
+
+  <line x1="900" y1="330" x2="900" y2="352" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Layer 3 services ===== -->
+  <rect x="50" y="354" width="1700" height="144" rx="14" fill="#eaf3ff" stroke="#bcd4f0" stroke-width="1.5"/>
+  <text x="72" y="380" font-size="17" font-weight="700" fill="#1f4d8a">③ 应用服务层</text>
+  <text x="232" y="380" font-size="14" fill="#6a87ad">llmboard/server.py · ai_web.py · coach_api.py</text>
+  <g>
+    <rect x="70"  y="392" width="404" height="92" rx="9" fill="#ffffff" stroke="#bcd4f0"/>
+    <text x="88" y="418" font-size="16.5" font-weight="700" fill="#1f4d8a">多盘 Hub（catalog.py）</text>
+    <text x="88" y="442" font-size="13.5" fill="#46617f">会话生命周期 · 长轮询 wait</text>
+    <text x="88" y="464" font-size="13.5" fill="#46617f">后台评估队列 · KataGo 自动应手</text>
+    <rect x="494" y="392" width="404" height="92" rx="9" fill="#ffffff" stroke="#bcd4f0"/>
+    <text x="512" y="418" font-size="16.5" font-weight="700" fill="#1f4d8a">AI 工作台 API（ai_web.py）</text>
+    <text x="512" y="442" font-size="13.5" fill="#46617f">对弈 · 习题练习 · Go Bench · 课程 · 解说</text>
+    <text x="512" y="464" font-size="13.5" fill="#46617f">我的棋谱复盘 · 局面解说 · 模型接入</text>
+    <rect x="918" y="392" width="404" height="92" rx="9" fill="#ffffff" stroke="#bcd4f0"/>
+    <text x="936" y="418" font-size="16.5" font-weight="700" fill="#1f4d8a">教练服务（coach_runtime.py）</text>
+    <text x="936" y="442" font-size="13.5" fill="#46617f">Run 检查点 / 恢复 · 工具注册与披露分级</text>
+    <text x="936" y="464" font-size="13.5" fill="#46617f">事件留痕 · 预算与取消 · 外部任务协作</text>
+    <rect x="1342" y="392" width="388" height="92" rx="9" fill="#ffffff" stroke="#bcd4f0"/>
+    <text x="1360" y="418" font-size="16.5" font-weight="700" fill="#1f4d8a">邀请与研究沙盒</text>
+    <text x="1360" y="442" font-size="13.5" fill="#46617f">invitations / nigiri：猜先 + 分色提示词</text>
+    <text x="1360" y="464" font-size="13.5" fill="#46617f">study：内存副本试下，不写盘、不唤醒棋手</text>
+  </g>
+
+  <line x1="900" y1="498" x2="900" y2="520" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Layer 4 core kernel ===== -->
+  <rect x="50" y="522" width="1700" height="178" rx="14" fill="#fff4e0" stroke="#ecd9a8" stroke-width="1.5"/>
+  <text x="72" y="548" font-size="17" font-weight="700" fill="#7a5a14">④ 领域内核（纯标准库，零依赖）</text>
+  <text x="372" y="548" font-size="14" fill="#a3813c">规则与事实的确定性来源 — LLM 只决策、引擎只提供证据</text>
+  <g>
+    <rect x="70"  y="560" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="88" y="584" font-size="16" font-weight="700" fill="#6d5110">sgf.py</text><text x="88" y="606" font-size="13.5" fill="#7d6a3e">SGF 解析 / 序列化 · 变体树 · 编码回退</text>
+    <rect x="494" y="560" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="512" y="584" font-size="16" font-weight="700" fill="#6d5110">game.py</text><text x="512" y="606" font-size="13.5" fill="#7d6a3e">规则内核 · 提子 / 自杀 / 三档劫 · 分支</text>
+    <rect x="918" y="560" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="936" y="584" font-size="16" font-weight="700" fill="#6d5110">observation.py</text><text x="936" y="606" font-size="13.5" fill="#7d6a3e">observe 原子快照 · liberties 只数现有块</text>
+    <rect x="1342" y="560" width="388" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="1360" y="584" font-size="16" font-weight="700" fill="#6d5110">report.py</text><text x="1360" y="606" font-size="13.5" fill="#7d6a3e">矩阵 / 现状快照 / 棋谱树 / 分析渲染</text>
+
+    <rect x="70"  y="628" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="88" y="652" font-size="16" font-weight="700" fill="#6d5110">matchrules.py</text><text x="88" y="674" font-size="13.5" fill="#7d6a3e">比赛规则 v2.1 · 单一策略源（与正典同源）</text>
+    <rect x="494" y="628" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="512" y="652" font-size="16" font-weight="700" fill="#6d5110">annotations.py</text><text x="512" y="674" font-size="13.5" fill="#7d6a3e">注释隔离 · 棋手不可见、观众通道可见</text>
+    <rect x="918" y="628" width="404" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="936" y="652" font-size="16" font-weight="700" fill="#6d5110">adjudication.py</text><text x="936" y="674" font-size="13.5" fill="#7d6a3e">逐手自动裁判 · 实际 visits 门槛与证据链</text>
+    <rect x="1342" y="628" width="388" height="56" rx="9" fill="#ffffff" stroke="#e3cd96"/>
+    <text x="1360" y="652" font-size="16" font-weight="700" fill="#6d5110">scoring.py · interventions.py</text><text x="1360" y="674" font-size="13.5" fill="#7d6a3e">点目 / ownership 死子 · 裁判撤回 epoch</text>
+  </g>
+
+  <line x1="560" y1="700" x2="560" y2="722" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1400" y1="700" x2="1400" y2="722" stroke="#c25b5b" stroke-width="2.5" marker-end="url(#arrR)"/>
+
+  <!-- side connector: services -> KataGo -->
+  <path d="M1750,430 L1776,430 L1776,790 L1756,790" fill="none" stroke="#c25b5b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrR)"/>
+  <text x="1784" y="620" font-size="12.5" fill="#c25b5b" transform="rotate(90 1784 620)">引擎调用</text>
+
+  <!-- ===== Layer 5 left: teaching & evaluation ===== -->
+  <rect x="50" y="724" width="1020" height="168" rx="14" fill="#f0eaff" stroke="#d6c6f5" stroke-width="1.5"/>
+  <text x="72" y="750" font-size="17" font-weight="700" fill="#4a2d8a">⑤ 教学与评测子系统</text>
+  <g>
+    <rect x="70"  y="762" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="86" y="786" font-size="15.5" font-weight="700" fill="#4a2d8a">life 系列（死活判定）</text>
+    <text x="86" y="808" font-size="13" fill="#66509c">Benson + AND/OR 搜索 + 证书独立验算</text>
+    <rect x="402" y="762" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="418" y="786" font-size="15.5" font-weight="700" fill="#4a2d8a">evidence.py</text>
+    <text x="418" y="808" font-size="13" fill="#66509c">四级证据 · 复核队列 · 防自报造假</text>
+    <rect x="734" y="762" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="750" y="786" font-size="15.5" font-weight="700" fill="#4a2d8a">course_*（课程）</text>
+    <text x="750" y="808" font-size="13" fill="#66509c">七阶段创作 · 版本化课程包 · 确定性验证</text>
+
+    <rect x="70"  y="828" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="86" y="852" font-size="15.5" font-weight="700" fill="#4a2d8a">coach_agent / session / tools</text>
+    <text x="86" y="874" font-size="13" fill="#66509c">披露分级工具 · 两级上下文压缩（前缀缓存）</text>
+    <rect x="402" y="828" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="418" y="852" font-size="15.5" font-weight="700" fill="#4a2d8a">go_bench / benchmarks</text>
+    <text x="418" y="874" font-size="13" fill="#66509c">内容寻址题库 · 同题评测模型与学生</text>
+    <rect x="734" y="828" width="316" height="56" rx="9" fill="#ffffff" stroke="#cdbcf2"/>
+    <text x="750" y="852" font-size="15.5" font-weight="700" fill="#4a2d8a">skills / learning_store</text>
+    <text x="750" y="874" font-size="13" fill="#66509c">技能渐进加载 · 学习证据 · 知识点档案</text>
+  </g>
+
+  <!-- ===== Layer 5 right: KataGo ===== -->
+  <rect x="1090" y="724" width="660" height="168" rx="14" fill="#ffecec" stroke="#f3b8b8" stroke-width="1.5"/>
+  <text x="1112" y="750" font-size="17" font-weight="700" fill="#8a2d2d">KataGo 引擎集成（llmboard/katago.py）</text>
+  <g>
+    <rect x="1112" y="762" width="304" height="56" rx="9" fill="#ffffff" stroke="#ecb0b0"/>
+    <text x="1128" y="786" font-size="15" font-weight="700" fill="#8a2d2d">KataGoEngine 常驻进程</text>
+    <text x="1128" y="808" font-size="13" fill="#9c5a5a">JSON 行协议 · 懒启动 · 空闲退出 · 超时重启</text>
+    <rect x="1432" y="762" width="298" height="56" rx="9" fill="#ffffff" stroke="#ecb0b0"/>
+    <text x="1448" y="786" font-size="15" font-weight="700" fill="#8a2d2d">配置（llmboard.json）</text>
+    <text x="1448" y="808" font-size="13" fill="#9c5a5a">整合包 v1.4.2 OpenCL · kata20b 权重</text>
+    <rect x="1112" y="828" width="304" height="56" rx="9" fill="#ffffff" stroke="#ecb0b0"/>
+    <text x="1128" y="852" font-size="15" font-weight="700" fill="#8a2d2d">视角与规则归一化</text>
+    <text x="1128" y="874" font-size="13" fill="#9c5a5a">BLACK 视角纠错 · 规则 / 贴目边界映射</text>
+    <rect x="1432" y="828" width="298" height="56" rx="9" fill="#ffffff" stroke="#ecb0b0"/>
+    <text x="1448" y="852" font-size="15" font-weight="700" fill="#8a2d2d">四类用途</text>
+    <text x="1448" y="874" font-size="13" fill="#9c5a5a">裁判 · 复盘批量分析 · 人机应手 · ownership 点目</text>
+  </g>
+
+  <line x1="900" y1="892" x2="900" y2="914" stroke="#7a8aa0" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Layer 6 storage ===== -->
+  <rect x="50" y="916" width="1700" height="102" rx="14" fill="#eef2f6" stroke="#c4d0de" stroke-width="1.5"/>
+  <text x="72" y="942" font-size="17" font-weight="700" fill="#33475e">⑥ 持久化层（文件即真相 · 原子写盘）</text>
+  <g>
+    <rect x="70"  y="952" width="404" height="56" rx="9" fill="#ffffff" stroke="#c4d0de"/>
+    <text x="88" y="976" font-size="15.5" font-weight="700" fill="#33475e">games/&lt;id&gt;.sgf + *.state.txt</text>
+    <text x="88" y="998" font-size="13" fill="#5c7188">对局事实源 · 每次修改原子替换</text>
+    <rect x="494" y="952" width="404" height="56" rx="9" fill="#ffffff" stroke="#c4d0de"/>
+    <text x="512" y="976" font-size="15.5" font-weight="700" fill="#33475e">.llmboard/ 运行时目录</text>
+    <text x="512" y="998" font-size="13" fill="#5c7188">注册表 · token · 裁判证据 · 教练 SQLite · 课程</text>
+    <rect x="918" y="952" width="404" height="56" rx="9" fill="#ffffff" stroke="#c4d0de"/>
+    <text x="936" y="976" font-size="15.5" font-weight="700" fill="#33475e">benchmarks/ · records/ · shots/</text>
+    <text x="936" y="998" font-size="13" fill="#5c7188">题库 · 我的棋谱 · 截图 · player_runs 教练笔记</text>
+    <rect x="1342" y="952" width="388" height="56" rx="9" fill="#ffffff" stroke="#c4d0de"/>
+    <text x="1360" y="976" font-size="15.5" font-weight="700" fill="#33475e">prompts/ · skills/*/SKILL.md</text>
+    <text x="1360" y="998" font-size="13" fill="#5c7188">对局规则正典 · 教学技能包</text>
+  </g>
+
+  <!-- ===== Bottom engineering strip ===== -->
+  <rect x="50" y="1034" width="1700" height="64" rx="14" fill="#14213d"/>
+  <text x="72" y="1062" font-size="16" font-weight="700" fill="#ffffff">工程化与数据管线</text>
+  <text x="72" y="1086" font-size="13.5" fill="#b9c6dc">答案采集 capture_go_answers / capture_golaxy_workbook → 重放校验入题库　·　build_desktop.py 打包 GoStudio　·　test_*.py 约 640 项 + node --test（赛事 / 课程前端）　·　docs/ 设计与交接文档</text>
+  <text x="1728" y="1062" font-size="13" fill="#8fb0e8" text-anchor="end">web/：ai.html + ai.js + coach.js + course.js</text>
+</svg>

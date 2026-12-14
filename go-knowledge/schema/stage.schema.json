@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/stage.schema.json",
+  "title": "Stage (one progression level)",
+  "type": "object",
+  "required": ["stage_id", "path_id", "stage_number", "title", "rank_reference", "description", "learning_goals", "required_competencies", "recommended_competencies", "optional_competencies", "advancement_criteria", "common_bottlenecks", "source_evidence", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "stage_id": {"type": "string", "pattern": "^stage\\.[a-z0-9_.]+$"},
+    "path_id": {"type": "string"},
+    "stage_number": {"type": "integer", "minimum": 0, "maximum": 20},
+    "title": {"type": "string", "minLength": 1},
+    "rank_reference": {"type": "object", "additionalProperties": true},
+    "description": {"type": "string", "minLength": 1},
+    "learning_goals": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "required_competencies": {"type": "array", "items": {"type": "string"}},
+    "recommended_competencies": {"type": "array", "items": {"type": "string"}},
+    "optional_competencies": {"type": "array", "items": {"type": "string"}},
+    "advancement_criteria": {"type": "object", "required": ["required_mastered", "assessment_tasks", "common_failure_patterns", "remediation"], "additionalProperties": true},
+    "common_bottlenecks": {"type": "array", "items": {"type": "string"}},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "review_status": {"type": "string", "enum": ["approved", "draft", "disputed", "rejected"]}
+  },
+  "$defs": {"evidence": {"type": "object", "required": ["source_id", "locator"], "additionalProperties": true, "properties": {"source_id": {"type": "string"}, "locator": {"type": "string"}, "supports": {"type": "string"}}}}
+}

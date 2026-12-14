@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "rhombus-true-eye-dead",
+      "intent": {"size": 9, "color": "b", "group": ["A1", "B1", "C1", "A2", "C2", "A3", "B3", "C3"], "liberties": ["B2"], "turn": "w"},
+      "life": {"target": "A2", "attacker": "w", "result": "dead"},
+      "eyes": [{"coord": "B2", "kind": "true"}],
+      "note": "角上菱形单真眼, 白填眼提 8 子"
+    },
+    {
+      "name": "flower-two-true-eyes-alive",
+      "intent": {"size": 9, "color": "b", "group": ["C4", "E4", "G4", "D5", "F5", "D3", "F3", "C5", "E5", "G5", "C3", "E3", "G3"], "liberties": ["D4", "F4"], "turn": "w"},
+      "life": {"target": "E4", "attacker": "w", "result": "alive"},
+      "eyes": [{"coord": "D4", "kind": "true"}, {"coord": "F4", "kind": "true"}],
+      "note": "花形两个独立真眼, 活"
+    },
+    {
+      "name": "straight-three-dead",
+      "intent": {"size": 9, "color": "b", "group": ["A3", "E3", "B4", "D4", "B2", "D2", "A4", "C4", "E4", "A2", "C2", "E2"], "liberties": ["B3", "C3", "D3"], "turn": "w"},
+      "life": {"target": "C4", "attacker": "w", "result": "dead"},
+      "eyes": [{"coord": "B3", "kind": "true"}],
+      "note": "直三一个眼位空间, 白点中间 C3 破眼后逐个填掉"
+    },
+    {
+      "name": "false-eye-dead",
+      "intent": {"size": 9, "color": "b", "group": ["C5", "E5", "D6", "D4", "C6", "E6", "C4"], "liberties": ["D5"], "turn": "w"},
+      "life": {"target": "D6", "attacker": "w", "result": "dead"},
+      "eyes": [{"coord": "D5", "kind": "false"}],
+      "note": "眼点 D5 斜角 E4 被白子填上, 是假眼, 白下 D5 提净"
+    }
+  ]
+}

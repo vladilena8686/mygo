@@ -1,0 +1,34 @@
+{
+  "skill": "transfer-and-review",
+  "cases": [
+    {
+      "id": "transfer-uses-new-shape",
+      "input": {
+        "taught_board": "board-atari-01"
+      },
+      "expect": {
+        "transfer_board_differs": true,
+        "seen_before": false
+      }
+    },
+    {
+      "id": "same-shape-retry-is-not-independent",
+      "input": {
+        "board_ref": "board-atari-01"
+      },
+      "expect": {
+        "counts_as_independent_shape": false
+      }
+    },
+    {
+      "id": "missing-transfer-is-reported",
+      "input": {
+        "independent_shapes": 2
+      },
+      "expect": {
+        "passed": false,
+        "missing": "还差一道未见过的迁移题"
+      }
+    }
+  ]
+}

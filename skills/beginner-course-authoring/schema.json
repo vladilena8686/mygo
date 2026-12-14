@@ -1,0 +1,59 @@
+{
+  "schema": "llmboard.lesson-slide.v1",
+  "notes": "课程编写的输出 schema。deck 是 lessons 的列表; teacher.slides 按 slide_id 给教师材料。",
+  "deck": {
+    "schema": "llmboard.course-deck.v1",
+    "lessons": [
+      {
+        "lesson_id": "lesson-01",
+        "title": "课程名",
+        "slides": [
+          {
+            "slide_id": "slide-01",
+            "type": "concept",
+            "title": "页面标题",
+            "concept_ids": ["liberties"],
+            "board_ref": "board-atari-01",
+            "narration": "这一页要学生做到什么。",
+            "steps": [
+              {"id": "step-01", "action": "highlight_group", "target_ref": "group-black-01"}
+            ],
+            "completion": {"kind": "viewed_steps", "step_ids": ["step-01"]},
+            "verification_ref": "verification-slide-01"
+          }
+        ]
+      }
+    ]
+  },
+  "teacher": {
+    "schema": "llmboard.course-teacher.v1",
+    "slides": {
+      "slide-05": {
+        "goal": "这一页检验什么",
+        "hints": ["第一级: 指方向", "第二级: 指到具体位置"],
+        "answer": "A4",
+        "correct_moves": ["A4"],
+        "feedback": {"wrong": "再数一遍。", "correct": "对, A4 是最后一口气。"}
+      }
+    }
+  },
+  "materials": {
+    "board-atari-01": {
+      "material_id": "board-atari-01",
+      "size": 9,
+      "turn": "w",
+      "stones": {"b": ["D6"], "w": ["C6", "E6", "D7"]},
+      "goal": "黑棋只剩一口气",
+      "targets": [{"name": "group-black-01", "coord": "D6", "color": "b"}],
+      "notes": [{"note_id": "note-liberty", "coord": "D5", "text": "最后一口气。"}],
+      "variations": [{"variation_id": "variation-fill-last", "moves": ["D5"],
+                      "expect_captures": 1}]
+    }
+  },
+  "slide_types": ["concept", "demonstration", "prediction", "exercise", "comparison", "recap"],
+  "teaching_actions": ["highlight_group", "mark_liberties", "show_annotation",
+                       "play_variation", "seek_position", "ask_question", "show_hint",
+                       "assign_exercise", "navigate_slide"],
+  "completion_kinds": ["viewed_steps", "viewed", "compared", "predicted", "answered"],
+  "limits": {"max_variation_moves": 12, "default_slide_range": [6, 8]}
+}

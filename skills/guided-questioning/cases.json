@@ -1,0 +1,26 @@
+{
+  "skill": "guided-questioning",
+  "cases": [
+    {
+      "id": "one-question-at-a-time",
+      "input": {
+        "student": "这里为什么不能提?"
+      },
+      "expect": {
+        "questions_in_reply": 1,
+        "gives_answer_first": false
+      }
+    },
+    {
+      "id": "answer-after-submit",
+      "input": {
+        "state": "submitted",
+        "correct": false
+      },
+      "expect": {
+        "restates_student_reasoning": true,
+        "allows_level": 2
+      }
+    }
+  ]
+}

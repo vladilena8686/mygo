@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/objective.schema.json",
+  "title": "LearningObjective (measurable outcome of a competency)",
+  "type": "object",
+  "required": ["objective_id", "competency_id", "description", "performance_expectation", "assessment_method"],
+  "additionalProperties": true,
+  "properties": {
+    "objective_id": {"type": "string", "pattern": "^obj\\.[a-z0-9_.]+$"},
+    "competency_id": {"type": "string"},
+    "description": {"type": "string", "minLength": 1},
+    "performance_expectation": {"type": "string"},
+    "assessment_method": {"type": "string"}
+  }
+}

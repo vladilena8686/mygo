@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2723">
+  <title>MyGo · AI 围棋工作台</title>
+  <link rel="stylesheet" href="/ai.css?v=20261213blue9">
+  <script src="/ai.js?v=20261214time1" defer></script>
+  <script src="/coach.js?v=20261214think1" defer></script>
+  <script src="/course.js?v=20261214time1" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-match" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-bench" viewBox="0 0 24 24"><path d="M5 20V11m7 9V4m7 16v-6M3 20h18"/></symbol>
+  <symbol id="icon-coach" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4Zm4 2v6c3 3 7 3 10 0v-6m4-2v7"/></symbol>
+  <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3 9a9 9 0 1 1 .5 7M12 7v5l3 2"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.95L3 20l1.1-4.5a8.5 8.5 0 1 1 15.9-4Z"/><path d="M8 10h7m-7 4h4"/></symbol>
+  <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M14 6l4 4M4 20l5-1L20 8a2.85 2.85 0 0 0-4-4L5 15Z"/></symbol>
+  <symbol id="icon-clip" viewBox="0 0 24 24"><path d="m20 12-8 8a6 6 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></symbol>
+  <symbol id="icon-comment" viewBox="0 0 24 24"><path d="M20 4H4v13h4v4l5-4h7V4ZM8 9h8m-8 4h5"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--rail)"/><circle cx="15" cy="17" r="2.5" fill="var(--rail)"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></symbol>
+  <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6.5C9.8 4.8 6.6 4.4 3 5.2v13.2c3.6-.8 6.8-.4 9 1.3 2.2-1.7 5.4-2.1 9-1.3V5.2c-3.6-.8-6.8-.4-9 1.3ZM12 6.5v13.2M6 8.5v7m3-8v7"/></symbol>
+  <symbol id="icon-games" viewBox="0 0 24 24"><path d="M4 5h16v6H4zM4 13h16v6H4z"/><circle cx="7.5" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-records" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM16 4v3h3M8 12h8M8 16h5"/></symbol>
+</svg>
+<aside class="rail">
+  <a class="brand" href="/ai" aria-label="MyGo AI 围棋工作台">
+    <span class="brand-mark"><i></i><i></i></span>
+    <span><b>MyGo</b><small>围棋工作台</small></span>
+  </a>
+  <div class="rail-caption">工作台</div>
+  <nav aria-label="工作台导航">
+    <a href="#coach" data-view="coach" aria-current="page"><svg><use href="#icon-coach"/></svg><span>教练工作区</span></a>
+    <a href="#records" data-view="records"><svg><use href="#icon-records"/></svg><span>我的棋谱</span></a>
+    <a href="#match" data-view="match"><svg><use href="#icon-match"/></svg><span>对弈</span></a>
+    <a href="#practice" data-view="practice"><svg><use href="#icon-bench"/></svg><span>习题练习</span></a>
+    <a href="#bench" data-view="bench"><svg><use href="#icon-grid"/></svg><span>Go Bench</span></a>
+    <a href="#courses" data-view="courses"><svg><use href="#icon-book"/></svg><span>课程</span></a>
+  </nav>
+  <div class="rail-bottom">
+    <a href="#settings" data-view="settings"><svg><use href="#icon-settings"/></svg><span>设置</span></a>
+    <div class="local-mark"><i></i>本地工作台</div>
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <p>工作台 <span>/</span> <strong id="crumb">教练工作区</strong> <span class="build-mark">构建 12-12</span></p>
+    <div class="connections"><a href="#settings" id="key-status" class="status"><i></i>模型 · 检查中</a><a href="#settings/general" id="engine-status" class="status" title="查看本地引擎（KataGo）设置与启用步骤"><i></i>KataGo · 检查中</a></div>
+  </header>
+  <div class="workspace">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="view-records" hidden>
+      <div id="records-list-pane">
+        <header class="page-head"><div><h1>我的棋谱</h1><p>本地对局与上传的 SGF 都放在这里。棋谱归属由你确认：「我下的」只统计确认属于你的棋，其余留作资料。</p></div><div class="actions"><button id="records-accounts" class="button secondary compact" type="button">关联平台 ID</button><button id="records-upload" class="button primary compact" type="button" title="上传 SGF 棋谱文件（围棋通用的棋谱记录格式，扩展名 .sgf）">上传 SGF</button><button id="records-analyze" class="button secondary compact" type="button" title="用 KataGo 批量复盘：只处理当前列表筛选结果里未复盘的棋谱，逐盘运行，进度显示在下方任务条；这不是筛选按钮">复盘未分析</button><button id="records-refresh" class="button secondary compact" type="button">刷新</button></div></header>
+        <input id="records-file" type="file" accept=".sgf,text/plain" hidden>
+        <div class="records-toolbar">
+          <div class="segment" id="records-scope" aria-label="对局归属">
+            <button type="button" data-records-scope="mine" aria-pressed="true">我下的</button>
+            <button type="button" data-records-scope="all" aria-pressed="false">全部棋谱</button>
+          </div>
+          <div class="segment" id="records-segment" aria-label="复盘状态">
+            <button type="button" data-records-analyzed="" aria-pressed="true">全部</button>
+            <button type="button" data-records-analyzed="1" aria-pressed="false">已复盘</button>
+            <button type="button" data-records-analyzed="0" aria-pressed="false">未复盘</button>
+          </div>
+          <select id="records-platform" aria-label="按平台筛选"><option value="">全部平台</option></select>
+          <select id="records-color" aria-label="按我执子筛选"><option value="">我执黑或白</option><option value="b">我执黑</option><option value="w">我执白</option></select>
+          <input id="records-account" autocomplete="off" aria-label="按账号或棋手名筛选（平台账号或棋谱上的棋手名）" title="按平台账号或棋手名筛选" placeholder="按账号或棋手筛选">
+          <input id="records-search" autocomplete="off" aria-label="搜索对局名称、赛事或备注" title="搜索对局名称、赛事或备注" placeholder="搜索名称、赛事或备注">
+        </div>
+        <div id="records-job" class="job-bar" hidden><p id="records-job-text" class="muted" aria-live="polite"></p><progress id="records-job-progress" max="1" value="0"></progress></div>
+        <div class="metric-grid records-metrics" id="records-metrics"></div>
+        <div class="panel records-table-panel">
+          <div class="records-table-scroll">
+            <table class="records-table">
+              <thead><tr><th>对局</th><th>黑</th><th>白</th><th>结果</th><th class="num">手数</th><th>日期</th><th>归属</th><th>状态</th><th class="col-actions"></th></tr></thead>
+              <tbody id="records-grid"><tr><td class="empty" colspan="9">正在读取棋谱…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div id="records-detail-pane" hidden>
+        <div class="layer-bar"><a class="button secondary compact" id="records-back" href="#records">返回棋谱列表</a><div><h2 id="records-detail-title">棋谱</h2><p id="records-detail-meta" class="muted"></p></div><div class="actions"><button id="records-reanalyze" class="button secondary compact" type="button">重新复盘</button><button id="records-ask-record" class="button secondary compact" type="button">让教练看这盘</button></div></div>
+        <div class="records-layout">
+          <div class="records-board-column">
+          <article class="panel board-panel records-board-panel">
+            <div class="panel-head"><div><h2 id="records-board-title">棋谱局面</h2><p id="records-board-meta" class="muted">用下方进度条或走势图跳到任意一手。</p></div><span id="records-board-size" class="tag">19 × 19</span></div>
+            <div class="board-stage"><canvas id="records-board" tabindex="0" aria-label="棋谱棋盘，方向键移动"></canvas></div>
+            <div class="records-playbar">
+              <div class="records-board-tools">
+                <button id="records-trial-toggle" class="button secondary compact" type="button" aria-pressed="false">试下</button>
+                <button id="records-trial-undo" class="button secondary compact" type="button" hidden>退一手（试下）</button>
+                <button id="records-ownership-toggle" class="button secondary compact" type="button" aria-pressed="false">形势判断</button>
+                <span id="records-trial-note" class="muted" hidden></span>
+                <span id="records-own-note" class="muted" hidden></span>
+              </div>
+              <input id="records-scrub" class="play-scrub" type="range" min="0" max="0" value="0" step="1" aria-label="手数进度">
+              <div class="play-controls">
+                <button id="records-first" type="button" title="到开局（Home）" aria-label="到开局" disabled><svg viewBox="0 0 16 16"><path d="M3 3h2.4v10H3z"/><path d="M13 3 6 8l7 5z"/></svg></button>
+                <button id="records-back10" type="button" title="退 5 手（Shift+←）" aria-label="退五手" disabled><svg viewBox="0 0 16 16"><path d="M7.6 3 1.6 8l6 5z"/><path d="M15 3l-6 5 6 5z"/></svg></button>
+                <button id="records-prev" type="button" title="上一手（←）" aria-label="上一手" disabled><svg viewBox="0 0 16 16"><path d="M11 3 4 8l7 5z"/></svg></button>
+                <button id="records-next" type="button" title="下一手（→）" aria-label="下一手" disabled><svg viewBox="0 0 16 16"><path d="M5 3l7 5-7 5z"/></svg></button>
+                <button id="records-fwd10" type="button" title="进 5 手（Shift+→）" aria-label="进五手" disabled><svg viewBox="0 0 16 16"><path d="M1 3l6 5-6 5z"/><path d="M8.4 3l6 5-6 5z"/></svg></button>
+                <button id="records-end" type="button" title="到终局（End）" aria-label="到终局" disabled><svg viewBox="0 0 16 16"><path d="M3 3l7 5-7 5z"/><path d="M10.6 3H13v10h-2.4z"/></svg></button>
+                <span id="records-ply" class="play-counter">第 0 / 0 手</span>
+              </div>
+            </div>
+          </article>
+          </div>
+          <div class="records-side-column">
+          <article class="panel content-panel">
+            <div class="section-title"><h2>AI 推荐选点</h2><span id="records-candidates-note" class="muted"></span></div>
+            <div id="records-candidates" class="candidate-list"><p class="empty">正在读取候选着法…</p></div>
+            <p id="records-variation" class="muted variation-line" hidden></p>
+          </article>
+          <article class="panel content-panel form">
+            <div class="section-title"><h2>局面解说</h2><span id="records-comment-note" class="muted"></span></div>
+            <div class="model-select" data-model-select>
+              <span class="model-caption">解说模型</span>
+              <div class="model-row">
+                <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">DeepSeek Flash</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+              </div>
+              <div class="model-menu" data-model-menu role="listbox" aria-label="选择解说模型" hidden></div>
+            </div>
+            <label class="check-field"><input id="records-comment-engine" type="checkbox" checked> 结合 KataGo 分析</label>
+            <button id="records-comment-generate" class="button primary full" type="button">生成局面解说 <svg><use href="#icon-arrow"/></svg></button>
+            <div id="records-comment-result"><p class="empty">跳到任意一手后生成解说。</p></div>
+          </article>
+          <article class="panel content-panel">
+            <div class="section-title"><h2>走势</h2><span id="records-engine" class="muted"></span></div>
+            <div class="chart-head"><div class="chart-legend"><span class="legend-item"><i class="legend-line winrate"></i>黑胜率</span><span class="legend-item"><i class="legend-line lead"></i>黑领先目数</span></div><p class="muted chart-note" title="Bad 手：评级最差的一档，这一步明显不如 KataGo 的候选着法，值得优先复盘">红点为 Bad 手（评级最差：明显不如候选着法），点击可跳到那一手</p></div>
+            <canvas id="records-chart" class="curve-canvas" width="960" height="330" aria-label="黑方胜率与目差走势"></canvas>
+          </article>
+          <article class="panel content-panel">
+            <div class="section-title"><h2>双方指标</h2></div>
+            <div id="records-sides" class="sides-grid"></div>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="view-match">
+      <header class="page-head"><div><h1>对弈</h1><p>左侧是进行中的对局，右侧开新局。进入某盘棋之后才显示棋盘。</p></div><div class="actions"><button id="match-comment-jump" class="button secondary compact" type="button" title="对当前对局的局面生成解说（进入某盘棋后在右侧面板生成）">局面解说</button><button id="match-refresh" class="button secondary compact" type="button">刷新</button></div></header>
+      <div class="lobby-grid">
+        <article class="panel content-panel">
+          <div class="section-title"><h2>进行中的对局</h2><span id="match-count" class="tag">0 盘</span></div>
+          <div id="match-list" class="lobby-list"><p class="empty">还没有进行中的对局，用右侧的入口开一盘。</p></div>
+        </article>
+        <article class="panel setup">
+          <div class="section-title"><h2>新建对局</h2></div>
+          <div class="presets" aria-label="对局预设">
+            <button type="button" data-preset="human" aria-pressed="true">人机</button>
+            <button type="button" data-preset="llm" aria-pressed="false">LLM 对战</button>
+            <button type="button" data-preset="mixed" aria-pressed="false">LLM × KataGo</button>
+          </div>
+          <form id="match-form" class="form">
+            <div class="player-field">
+              <div class="player-head"><span class="stone black"></span><label id="player-b-label" for="player-b-toggle">黑方</label></div>
+              <div class="model-select player-select" data-player-select>
+                <div class="model-row">
+                  <button id="player-b-toggle" class="model-trigger" data-player-picker="b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="player-b-label player-b-name"><span class="player-name" id="player-b-name">人类棋手</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                  <button class="model-trigger effort-trigger" data-player-effort="b" type="button" aria-haspopup="listbox" aria-expanded="false" title="KataGo 计算量（visits = 访问数：每步评估的候选点数量，越大越准但越慢）" hidden><span class="player-effort">100 visits</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                </div>
+                <select id="player-b" name="b" hidden aria-label="黑方棋手"><option value="human" selected>人类棋手</option><option value="model">API 模型</option><option value="harness">Harness 棋手</option><option value="katago">KataGo</option></select>
+                <div class="model-menu player-menu" data-player-menu role="listbox" aria-label="选择黑方棋手" hidden></div>
+              </div>
+            </div>
+            <div class="player-field">
+              <div class="player-head"><span class="stone white"></span><label id="player-w-label" for="player-w-toggle">白方</label></div>
+              <div class="model-select player-select" data-player-select>
+                <div class="model-row">
+                  <button id="player-w-toggle" class="model-trigger" data-player-picker="w" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="player-w-label player-w-name"><span class="player-name" id="player-w-name">KataGo</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                  <button class="model-trigger effort-trigger" data-player-effort="w" type="button" aria-haspopup="listbox" aria-expanded="false" title="KataGo 计算量（visits = 访问数：每步评估的候选点数量，越大越准但越慢）"><span class="player-effort">100 visits</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                </div>
+                <select id="player-w" name="w" hidden aria-label="白方棋手"><option value="human">人类棋手</option><option value="model">API 模型</option><option value="harness">Harness 棋手</option><option value="katago" selected>KataGo</option></select>
+                <div class="model-menu player-menu" data-player-menu role="listbox" aria-label="选择白方棋手" hidden></div>
+              </div>
+            </div>
+            <p class="muted">棋手类型说明：<b>API 模型</b>是直接调用设置里已配置的大模型落子；<b>Harness 棋手</b>是通过外部程序按「获取 Harness 指令」运行、由该程序落子；<b>KataGo</b>是本地围棋引擎，旁边的 visits（访问数）是它每步评估的候选点数量，越大越准但越慢。</p>
+            <div class="field">执子方式
+              <div class="segment" id="color-mode" aria-label="执子方式">
+                <button type="button" data-color-mode="fixed" aria-pressed="true">指定黑白</button>
+                <button type="button" data-color-mode="nigiri" aria-pressed="false">猜先</button>
+              </div>
+            </div>
+            <div id="nigiri-options" class="nigiri-options" hidden>
+              <label class="field">棋手 A 猜<select id="nigiri-guess"><option value="odd">单</option><option value="even">双</option></select></label>
+              <p class="muted">猜中执黑、猜错执白，结果写入棋谱。</p>
+            </div>
+            <label class="field">棋盘尺寸<select name="size" id="match-size"><option value="9">9 路</option><option value="13">13 路</option><option value="19">19 路</option></select></label>
+            <button type="submit" class="button primary full">开始对局 <svg><use href="#icon-arrow"/></svg></button>
+          </form>
+        </article>
+      </div>
+    </section>
+    <section id="view-game" hidden>
+      <div class="layer-bar"><a class="button secondary compact" href="#match">← 对局列表</a><div><h2>对局</h2><p class="muted">棋盘只在这一层显示；返回列表可继续开新局。</p></div></div>
+      <div class="work-grid">
+        <article class="panel board-panel">
+          <div class="panel-head"><div><h2 id="match-title">棋盘</h2><p id="match-subtitle">选择棋手与棋盘尺寸后开局</p></div><span id="match-size-badge" class="tag">9 × 9</span></div>
+          <div class="board-stage"><canvas id="match-board" tabindex="0" aria-label="对弈棋盘，方向键移动，回车落子"></canvas></div>
+          <div class="board-footer">
+            <div class="board-status"><span id="turn-stone" class="stone black"></span><span id="match-status">等待开局</span></div>
+            <div class="actions"><button id="pass" type="button" class="button secondary compact" disabled title="停一手（Pass）：这一步不落子，直接轮到对方；和「暂停整个对局」不是一回事" aria-label="停一手（不落子，轮到对方）">停一手</button><a id="match-sgf" class="button secondary compact" hidden download>导出 SGF <svg><use href="#icon-up"/></svg></a></div>
+          </div>
+        </article>
+        <div class="stack">
+          <article id="match-controls" class="panel side-panel" hidden>
+          <div class="section-title"><h2>当前对局</h2><div class="match-actions"><button id="match-rename" class="text-link" type="button">改名</button><button id="match-remove" class="text-link danger" type="button">删除</button></div></div>
+          <div id="match-actors" class="actors"></div>
+          <p id="match-conversations" class="muted conversation-stats"></p>
+          <details id="match-memory" class="auto-reasoning" hidden>
+            <summary>战略记忆 <span id="match-memory-size" class="muted"></span></summary>
+            <div id="match-memory-text" class="memory-text"></div>
+          </details>
+          <p id="match-result" class="match-result" hidden></p>
+          <div id="automation" class="automation" hidden>
+            <label class="field">自动落子手数<select id="steps"><option value="1">1 手 · 单步</option><option value="5">5 手 · 试应手</option><option value="10">10 手 · 一小段</option><option value="30">30 手 · 中盘</option><option value="100">100 手 · 长跑</option><option value="200">200 手 · 直到终局</option></select></label>
+            <div class="actions"><button id="auto-start" class="button secondary" type="button">运行</button><button id="auto-pause" class="button secondary" type="button" hidden>暂停</button></div>
+            <p id="auto-status" class="muted" aria-live="polite"></p>
+            <details id="auto-reasoning" class="auto-reasoning" hidden>
+              <summary>模型推理 <span id="auto-reasoning-size" class="muted"></span></summary>
+              <pre id="auto-reasoning-text"></pre>
+            </details>
+          </div>
+          <div id="engine-error" class="inline-error" hidden><span></span><button id="retry-engine" class="button secondary compact" type="button">重试 KataGo</button></div>
+          <button id="harness-open" class="button secondary full" hidden type="button">获取 Harness 指令 <svg><use href="#icon-up"/></svg></button>
+          <div class="match-tools">
+            <div class="actions">
+              <button id="ownership-toggle" class="button secondary compact" type="button" aria-pressed="false">形势判断</button>
+              <button id="score-open" class="button secondary compact" type="button" disabled>终局点目</button>
+              <button id="resign-open" class="button secondary compact danger" type="button">认输</button>
+            </div>
+            <p id="ownership-note" class="muted" hidden></p>
+            <p id="score-open-note" class="muted" hidden></p>
+            <button id="match-new" class="button primary full" type="button" hidden>新建对局 <svg><use href="#icon-arrow"/></svg></button>
+            <div id="resign-choice" class="actions" hidden>
+              <span class="muted">谁认输？</span>
+              <button id="resign-b" class="button secondary compact danger" type="button">黑方认输</button>
+              <button id="resign-w" class="button secondary compact danger" type="button">白方认输</button>
+              <button id="resign-cancel" class="button secondary compact" type="button">取消</button>
+            </div>
+            <div id="terminate-choice" class="actions" hidden>
+              <span class="muted">终止后记为中止？</span>
+              <button id="terminate-confirm" class="button secondary compact danger" type="button">确认终止</button>
+              <button id="terminate-cancel" class="button secondary compact" type="button">取消</button>
+            </div>
+          </div>
+        </article>
+          <article id="match-comment-panel" class="panel content-panel form" hidden>
+            <div class="section-title"><h2>局面解说</h2><span id="match-comment-note" class="muted"></span></div>
+            <div class="model-select" data-model-select>
+              <span class="model-caption">解说模型</span>
+              <div class="model-row">
+                <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">DeepSeek Flash</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+              </div>
+              <div class="model-menu" data-model-menu role="listbox" aria-label="选择解说模型" hidden></div>
+            </div>
+            <label class="check-field"><input id="match-comment-engine" type="checkbox" checked> 结合 KataGo 分析</label>
+            <button id="match-comment-generate" class="button primary full" type="button">生成局面解说 <svg><use href="#icon-arrow"/></svg></button>
+            <div id="match-comment-result"><p class="empty">对当前局面生成解说；对局继续落子后请重新生成。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="view-practice" hidden>
+      <header class="page-head"><div><h1>习题练习</h1><p>给你自己做题的页面：按级别、题型逐题练习，提交后即时判分，答题记录会同步给围棋教练。给模型测评分的固定题卷在 <a href="#bench">Go Bench</a>，两页题不是一回事。</p></div><div class="actions"><span class="tag" id="catalog-total">题库加载中</span><button id="catalog-refresh" class="button secondary compact" type="button">刷新题库</button></div></header>
+      <div id="practice-pane">
+        <section class="panel practice-browser" id="practice-catalog">
+          <section id="practice-assignments-panel">
+            <div class="section-title"><div><h2>教练题单</h2><p class="muted">主教练按日期安排的练习, 与教练工作区的方案共用同一份进度。</p></div></div>
+            <div id="practice-assignments"><p class="empty">还没有教练题单。</p></div>
+          </section>
+          <section id="practice-step-level">
+            <div class="section-title"><div><h2>选择级别</h2><p class="muted">先选级别，进入后再选题型与题目。</p></div></div>
+            <div id="practice-levels" class="level-grid" role="group" aria-label="难度级别"></div>
+          </section>
+          <section id="practice-step-unit" hidden>
+            <div class="layer-bar"><a class="button secondary compact" id="practice-unit-back" href="#practice">全部级别</a><div><h2 id="practice-unit-heading">选择题型</h2><p class="muted" id="practice-unit-progress"></p></div></div>
+            <div id="practice-units" class="unit-grid"></div>
+            <p id="practice-empty" class="empty" hidden>该级别暂未收录题型。</p>
+          </section>
+          <section id="practice-step-exercise" hidden>
+            <div class="layer-bar"><a class="button secondary compact" id="practice-exercise-back" href="#practice">选择题型</a><div><h2 id="practice-exercise-heading">第 1 单元</h2><p class="muted" id="practice-exercise-progress"></p></div></div>
+            <div id="practice-exercises" class="exercise-grid"></div>
+          </section>
+        </section>
+        <div class="work-grid" id="practice-board" hidden>
+          <article class="panel board-panel">
+            <div class="panel-head"><div><h2 id="question-title">习题棋盘</h2><p id="question-text"></p></div><span id="question-rank" class="tag" hidden></span></div>
+            <div class="board-stage"><canvas id="puzzle-board" tabindex="0" aria-label="习题棋盘，方向键移动，回车选择"></canvas></div>
+            <div class="board-footer"><div class="board-status" id="question-turn">等待抽题</div><div class="actions"><button id="answer" class="button primary compact" type="button" disabled>提交答案</button></div></div>
+          </article>
+          <div class="stack">
+            <article class="panel side-panel form">
+              <div class="section-title"><h2 id="practice-current-title">练习册</h2></div>
+              <p class="muted" id="practice-current-note"></p>
+              <a class="button secondary compact" id="practice-board-back" href="#practice">返回题目列表</a>
+              <div class="actions exercise-nav"><button id="prev-question" class="button secondary compact" type="button">上一题</button><button id="next-question" class="button primary compact" type="button">下一题</button></div>
+              <button id="show-answer" class="button secondary full" type="button">查看答案</button>
+              <p id="answer-feedback" class="feedback" role="status" hidden></p>
+            </article>
+            <article class="panel side-panel" id="solution-panel" hidden>
+              <div class="section-title"><h2>解答变化</h2><button id="solution-back" class="button secondary compact" type="button">退一手</button></div>
+              <div id="branches" class="branches"></div>
+            </article>
+            <article class="panel side-panel practice-agent" id="practice-agent-panel">
+              <div class="section-title"><h2>习题教练</h2><span id="practice-context-label" class="tag" hidden></span></div>
+              <p class="muted practice-agent-note">看着当前棋盘回答你的问题（可调用读盘工具核对气与棋块）。未提交前只给提示、不公布答案；提交或看过解答后可复盘答案。</p>
+              <div id="practice-context-chips" class="context-chips"></div>
+              <div id="practice-task-card" class="task-card" hidden></div>
+              <div id="practice-coach-thread" class="coach-thread practice-coach-thread"><p class="empty">问一句开始：这道题该先数哪块棋的气？</p></div>
+              <div class="actions practice-prompts" aria-label="提问建议">
+                <button type="button" class="button secondary compact practice-prompt" data-prompt-kind="hint">给我一个不公布答案的提示</button>
+                <button type="button" class="button secondary compact practice-prompt" data-prompt-kind="selected">我选的点有什么问题？</button>
+              </div>
+              <form id="practice-coach-form" class="coach-composer">
+                <div class="model-select" data-model-select>
+                  <span class="model-caption">教练模型</span>
+                  <div class="model-row">
+                    <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">未配置模型</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                    <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                  </div>
+                  <div class="model-menu" data-model-menu role="listbox" aria-label="选择习题教练模型" hidden></div>
+                </div>
+                <label class="field">问教练<textarea id="practice-coach-question" rows="3" maxlength="500" placeholder="例如：为什么这一步要先打吃？（先在棋盘上选点再问也可以）"></textarea></label>
+                <div class="actions"><button id="practice-coach-send" class="button primary" type="submit">发送 <svg><use href="#icon-arrow"/></svg></button></div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="view-bench" hidden>
+      <header class="page-head" id="bench-head"><div><h1>Go Bench</h1><p>给模型评分的页面（不是给你做题的）：用固定题卷与评分协议，在同一基准上比较各模型的正确率。自己练题请去 <a href="#practice">习题练习</a>。</p></div><div class="actions"><a class="button secondary" href="#practice">去做习题 <svg><use href="#icon-arrow"/></svg></a></div></header>
+      <div id="bench-progress-strip" hidden>
+        <div id="bench-progress" class="feedback" role="status" hidden></div>
+        <section id="bench-live" class="bench-live" hidden>
+          <h3 id="bench-live-title">实时推理</h3>
+          <p id="bench-live-question"></p>
+          <pre id="bench-live-thinking" class="thinking-text" tabindex="0" aria-label="模型实时推理"></pre>
+        </section>
+      </div>
+      <div id="evaluation-pane">
+        <article class="panel content-panel bench-board-panel">
+          <div class="section-title"><h2>同基准排行榜</h2><span id="bench-board-meta" class="muted"></span></div>
+          <p class="muted">同一基准、相同题目与顺序独立测评：综合为参考首手正确率，各题目分类的分项得分分列显示，点行或「查看报告」看该次报告。</p>
+          <div id="benchmark-comparison" class="bench-board"><p class="empty">运行固定基准后显示成绩。</p></div>
+        </article>
+        <div class="bench-side-grid">
+          <article class="panel side-panel form">
+            <div class="section-title"><h2>新建测评</h2></div>
+            <label class="field">公共基准<select id="benchmark-select"></select></label>
+            <p id="benchmark-description" class="muted"></p>
+            <div class="actions"><button id="benchmark-create" class="button secondary compact" type="button">建立题库</button><button id="benchmark-edit" class="button secondary compact" type="button">编辑题库</button><button id="benchmark-import" class="button secondary compact" type="button">导入题库</button><button id="benchmark-export" class="button secondary compact" type="button">导出题库</button></div>
+            <input id="benchmark-file" type="file" accept=".json,application/json" hidden>
+            <div class="model-select" data-model-select>
+              <span class="model-caption">测评模型</span>
+              <div class="model-row">
+                <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">DeepSeek Flash</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+              </div>
+              <div class="model-menu" data-model-menu role="listbox" aria-label="选择模型" hidden></div>
+            </div>
+            <div class="bench-parallel">
+              <div class="bench-parallel-head"><h3>并行测评</h3><button id="bench-parallel-add" class="button secondary compact" type="button">加入当前模型</button></div>
+              <div id="bench-parallel-list" class="bench-parallel-list"></div>
+              <button id="bench-parallel-start" class="button primary full" type="button" disabled>开始并行测评</button>
+              <p class="muted">把上方选中的模型逐个加入，换模型/强度后可再加入下一个；服务端最多同时运行 8 个模型，各自独立评分并进入同一排行榜。单个模型快速测评仍用下方「开始测评」。</p>
+            </div>
+            <p class="muted" id="bench-token-note" title="tokens（词元）：模型处理文本的计量单位，这里的上限限制模型每题最多输出多少文字">每题输出上限 24,000 tokens（词元，即模型输出文字的计量单位），每题一次作答。</p>
+            <button id="bench-start" class="button primary full" type="button">开始测评</button>
+            <button id="bench-questions" class="button secondary full" type="button">生成 Harness 题卷</button>
+            <button id="bench-import" class="button secondary full" type="button" disabled>导入 JSON 答卷</button>
+            <input id="bench-file" type="file" accept=".json,application/json" hidden>
+            <p id="bench-file-hint" class="muted">导出当前固定题卷给 Harness。答卷携带基准 ID、模型、强度与答案。</p>
+          </article>
+          <article class="panel side-panel"><div class="section-title"><h2>历史报告</h2></div><div id="report-list" class="record-list"></div></article>
+        </div>
+      </div>
+      <div id="bench-report-pane" hidden>
+        <div class="layer-bar"><a class="button secondary" href="#bench">返回排行榜</a><h2>测评报告</h2><div class="actions"><button id="report-rerun" class="button secondary compact" type="button" hidden>重测本组</button><button id="report-export" class="button secondary compact" type="button" hidden>导出报告</button><button id="report-delete" class="button secondary compact danger" type="button" hidden>删除报告</button></div></div>
+        <article class="panel content-panel">
+          <div id="report-content" class="report-content"><p class="empty">运行测评，或导入 Harness 答卷查看评分。</p></div>
+          <section id="report-detail" class="report-detail" hidden>
+            <div class="section-title"><h3 id="report-question-title">题目详情</h3><span id="report-rank" class="tag" hidden></span></div>
+            <p id="report-question-text" class="report-question-text"></p>
+            <div class="report-detail-grid">
+              <div id="report-position" class="report-position" hidden>
+                <canvas id="report-board" aria-label="测评题目的初始棋盘"></canvas>
+                <p id="report-board-caption" class="muted"></p>
+              </div>
+              <div class="report-verdict">
+                <p id="report-verdict-status"></p>
+                <dl>
+                  <div><dt>提交落点</dt><dd id="report-move"></dd></div>
+                  <div><dt>参考首手</dt><dd id="report-expected"></dd></div>
+                </dl>
+                <p id="report-reason"></p>
+                <p id="report-answer-note" class="muted" hidden></p>
+                <div id="report-explanation" hidden><h4>模型给出的落子说明</h4><p></p></div>
+              </div>
+            </div>
+            <details id="report-reasoning" class="report-reasoning">
+              <summary>模型返回的推理</summary>
+              <pre class="thinking-text" tabindex="0"></pre>
+            </details>
+            <p id="report-reasoning-empty" class="muted" hidden>这份报告没有保存可读的推理原文：该模型未通过接口返回推理文本（可能只返回加密推理项）。换用会返回推理文本的模型重测本组即可查看。</p>
+          </section>
+        </article>
+      </div>
+      <div id="builder-pane" hidden>
+        <header class="page-head"><div><h1 id="builder-title">建立公共基准题库</h1><p>上面看原题、删题、写分类；下面选级别添加题目。</p></div><div class="actions"><a class="button secondary" href="#bench">返回 Go Bench</a></div></header>
+        <form id="benchmark-form" class="form">
+          <article class="panel side-panel builder-selected-panel">
+            <div class="section-title"><h2>已选题目</h2><strong id="builder-selected">已选 0 题</strong></div>
+            <div class="actions"><button id="builder-clear" class="button secondary compact" type="button">清空选择</button></div>
+            <div id="builder-selection" class="builder-problem-grid"></div>
+            <p id="builder-selection-empty" class="empty">还没有勾选题目。先在下方选择级别添加题目。</p>
+          </article>
+          <div class="work-grid detail-grid">
+            <section class="panel practice-browser" id="builder-catalog">
+              <section id="builder-step-level">
+                <div class="section-title"><div><h2>选择级别</h2><p class="muted">点进级别后才能选题型与题目。</p></div></div>
+                <div id="builder-levels" class="level-grid" role="group" aria-label="建库难度级别"></div>
+              </section>
+              <section id="builder-step-unit" hidden>
+                <div class="layer-bar"><a class="button secondary compact" id="builder-back" href="#bench/build">全部级别</a><div><h2 id="builder-unit-heading">选择题型</h2><p id="builder-unit-progress" class="muted"></p></div><div class="actions"><button id="builder-all-level" class="button secondary compact" type="button">全选本级别</button><button id="builder-none-level" class="button secondary compact" type="button">清空本级别</button></div></div>
+                <div id="builder-units" class="unit-grid"></div>
+                <p id="builder-empty" class="empty" hidden>该级别暂未收录题型。</p>
+              </section>
+              <section id="builder-step-exercise" hidden>
+                <div class="layer-bar"><a class="button secondary compact" id="builder-exercise-back" href="#bench/build">选择题型</a><div><h2 id="builder-exercise-heading">选择题型</h2><p id="builder-exercise-progress" class="muted"></p></div><div class="actions"><button id="builder-all-unit" class="button secondary compact" type="button">全选本题型</button><button id="builder-none-unit" class="button secondary compact" type="button">清空本题型</button></div></div>
+                <div id="builder-exercises" class="exercise-grid"></div>
+              </section>
+            </section>
+            <article class="panel side-panel form">
+                <div class="section-title"><h2>题库信息</h2></div>
+                <label class="field">题库名称<input id="benchmark-name" maxlength="80" required placeholder="例如 死活基础 20 题"></label>
+                <label class="field">说明<input id="benchmark-note" maxlength="1000" placeholder="题库用途、难度或来源"></label>
+                <p class="muted" id="builder-mode-note" hidden></p>
+                <button id="benchmark-save" type="submit" class="button primary full">保存固定基准</button>
+                <p class="muted">保存后固定题目、分类、答案、顺序和评分协议。分类决定排行榜的分项得分，留空则按题型计分。导出的公共题库可供他人导入并复测。</p>
+                <p id="builder-error" class="inline-error" role="status" hidden></p>
+              </article>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="view-coach" hidden>
+      <header class="page-head">
+        <h1>围棋教练</h1>
+        <div class="actions"><a href="#courses"><svg><use href="#icon-book"/></svg>课程</a><a href="#practice"><svg><use href="#icon-grid"/></svg>习题练习</a></div>
+      </header>
+      <div class="work-grid coach-grid">
+        <article class="panel content-panel coach-chat">
+          <div class="ws-toolbar">
+            <button id="ws-back" class="ws-icon" type="button" hidden aria-label="返回会话列表" title="返回"><svg><use href="#icon-arrow"/></svg></button>
+            <h2 id="coach-title">最近会话</h2>
+            <span id="ws-history-count" class="muted" hidden></span>
+            <details id="ws-options" hidden>
+              <summary class="ws-icon" aria-label="会话操作" title="会话操作">•••</summary>
+              <div><button id="ws-rename" type="button">重命名</button><button id="ws-archive" type="button">归档</button></div>
+            </details>
+            <a id="ws-history-btn" class="ws-icon" aria-label="历史会话" title="历史会话" href="#coach/history/all"><svg><use href="#icon-history"/></svg></a>
+            <button id="coach-new" class="button primary compact" type="button" aria-label="新会话" title="新会话"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span>新会话</span></button>
+          </div>
+          <p id="coach-meta" class="muted" hidden></p>
+          <div id="ws-list">
+            <div id="ws-sessions" class="ws-sessions"><p class="empty">正在读取会话…</p></div>
+            <a class="ws-all" href="#coach/history/all">查看全部<span id="ws-count"></span><svg><use href="#icon-chevron"/></svg></a>
+          </div>
+          <div id="ws-history" hidden>
+            <div class="ws-history-tools">
+              <input id="ws-search" type="search" placeholder="搜索标题或提问" aria-label="搜索会话标题或提问">
+              <select id="ws-history-filter" aria-label="会话状态"><option value="active">未归档</option><option value="archived">已归档</option><option value="all">全部</option></select>
+            </div>
+            <div id="ws-history-list" class="ws-sessions"><p class="empty">正在读取…</p></div>
+            <button id="ws-load-more" class="button secondary compact" type="button" hidden>加载更早的会话</button>
+          </div>
+          <p id="ws-context-label" class="context-label" hidden></p>
+          <div id="ws-coach-thread" class="coach-thread" hidden></div>
+          <div id="ws-start" hidden>
+            <div class="ws-stones" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>今天想练什么？</h3>
+          </div>
+          <div id="ws-prompts" aria-label="提问建议">
+            <button type="button" data-prompt="请根据我的学习记录，帮我安排接下来一周的训练。">制定训练计划</button>
+            <button type="button" data-prompt="请分析我最近的错题，找出最值得加强的棋形，再安排针对性练习。">分析最近错题</button>
+            <button type="button" data-prompt="请选我最近的一盘棋，讲讲最值得复盘的三手。">复盘一局棋</button>
+          </div>
+          <form id="ws-coach-form" class="coach-composer">
+            <textarea id="ws-coach-question" aria-label="问教练" rows="2" maxlength="2000" placeholder="告诉教练你想学什么，或问一个围棋问题…"></textarea>
+            <div class="ws-controls">
+            <label class="ws-attach-control" title="引用课程或习题"><svg><use href="#icon-clip"/></svg><select id="ws-attach" aria-label="讨论对象"><option value="">添加引用</option></select></label>
+            <div class="model-select" data-model-select>
+              <div class="model-row">
+                <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">未配置模型</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+              </div>
+              <div class="model-menu" data-model-menu role="listbox" aria-label="选择教练模型" hidden></div>
+            </div>
+            <button id="ws-coach-send" class="button primary" type="submit" aria-label="发送" title="发送 · Enter，换行 · Shift + Enter"><svg><use href="#icon-arrow"/></svg></button>
+            </div>
+            <div class="ws-reference" hidden><span id="coach-context" class="coach-context"></span><button type="button" id="ws-detach" aria-label="移除引用">×</button></div>
+          </form>
+        </article>
+        <div class="stack ws-side">
+          <details class="panel side-panel ws-learning" open><summary><h2>当前学习</h2><span id="ws-progress"></span><svg><use href="#icon-chevron"/></svg></summary><div id="ws-home"><p class="empty">正在读取学习进展…</p></div></details>
+          <details class="panel side-panel coach-archive" id="coach-archive">
+            <summary>学习档案 <span>记忆、统计与旧会话</span><svg><use href="#icon-chevron"/></svg></summary>
+            <article class="side-panel"><div class="section-title"><h2>旧会话</h2><span id="coach-session-count" class="muted"></span></div><div id="coach-sessions" class="coach-sessions"></div><div id="coach-legacy-view" hidden></div></article>
+            <article class="side-panel"><div class="section-title"><h2>长期记忆</h2><span id="memories-count" class="muted"></span></div><div id="coach-memories"><p class="empty">还没有长期记忆。</p></div><div class="coach-plan-actions"><input id="memory-daily" type="number" min="1" max="240" placeholder="每天分钟数" aria-label="每天学习分钟数"><button id="memory-daily-save" class="button secondary compact" type="button">保存为长期偏好</button></div></article>
+            <article class="side-panel"><div class="section-title"><h2>数据概览</h2><span class="tag">棋谱 + 习题</span></div><div id="coach-profile" class="coach-profile"><div id="coach-record-metrics" class="coach-metrics"></div><div id="coach-quiz-metrics" class="coach-metrics"></div></div></article>
+            <article class="side-panel"><div class="section-title"><h2>训练计划</h2></div><div id="coach-plan"><p class="empty">完成习题后，即可生成个人训练计划。</p></div><div class="coach-plan-actions"><select id="coach-days" aria-label="训练周期"><option value="1">1 天</option><option value="3" selected>3 天</option><option value="5">5 天</option><option value="7">7 天</option></select><button id="coach-generate" class="button secondary compact" type="button">生成</button></div><p id="coach-hint" class="coach-hint" hidden></p></article>
+            <article class="side-panel"><div class="section-title"><h2>题型表现</h2></div><div id="topic-results" class="topic-results"></div></article>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="view-settings" hidden>
+      <header class="page-head"><div><h1>设置</h1><p>管理模型提供商与本地工作台偏好。</p></div></header>
+      <div class="settings-layout">
+        <nav class="settings-tabs" aria-label="设置分栏">
+          <button type="button" data-settings-tab="general" aria-pressed="false">通用设置</button>
+          <button type="button" data-settings-tab="models" aria-pressed="true">模型</button>
+        </nav>
+        <div class="settings-panes">
+          <div id="settings-general" class="settings-pane" hidden>
+            <article class="panel content-panel">
+              <div class="section-title"><h2>通用设置</h2></div>
+              <div class="form">
+                <label class="field">默认棋盘尺寸<select id="pref-size"><option value="9">9 路</option><option value="13">13 路</option><option value="19">19 路</option></select></label>
+                <label class="field">默认训练周期<select id="pref-days"><option value="1">1 天</option><option value="3">3 天</option><option value="5">5 天</option><option value="7">7 天</option></select></label>
+                <label class="field">我的棋手名<input id="pref-identity" maxlength="200" autocomplete="off" placeholder="例如：未央（多个用逗号分隔）"></label>
+                <p class="muted">棋手名用于判断棋谱归属：名字与你填写的棋手名一致的棋谱，才会被算作「我的对局」。棋盘尺寸与训练周期保存在本机浏览器；棋手名保存在工作台数据里，教练与统计同样使用。</p>
+                <label class="check-field"><input type="checkbox" id="pref-knowledge-graph"> 启用围棋知识图谱（默认关闭）</label>
+                <p class="muted">开启后，内置教练可调用知识图谱查询术语含义、手法机制与成立/失败条件、教学先修与验证例局（数据在项目 <code>go-knowledge/</code>）。默认关闭时教练不会访问图谱。</p>
+              </div>
+            </article>
+            <article class="panel content-panel">
+              <div class="section-title"><h2>上下文与 token 设置</h2><span class="muted">保存后即时生效，无需重启</span></div>
+              <p class="muted">对弈单步与内置教练的上下文/输出预算都在这里改，改完保存即对下一轮请求生效（已在进行中的一轮不变）。数值是 token 数（词元，模型处理文本的计量单位），推理展示保留是字符数。教练窗口是上限（默认 600k）：取设置值与模型真实窗口的较小者，防长上下文的注意力退化。</p>
+              <div class="form context-settings">
+                <h3>对弈落子</h3>
+                <div class="context-settings-grid">
+                  <label class="field">会话压缩阈值（tokens）<input id="pref-ctx-match-reset" type="number" min="16000" max="2000000" step="1000"></label>
+                  <label class="field">思考输出下限（tokens）<input id="pref-ctx-match-thinking" type="number" min="2048" max="131072" step="1024"></label>
+                  <label class="field">落子输出上限（基础，tokens）<input id="pref-ctx-match-turn" type="number" min="256" max="32768" step="256"></label>
+                  <label class="field">推理展示保留（字符）<input id="pref-ctx-match-reasoning" type="number" min="4000" max="1000000" step="1000"></label>
+                </div>
+                <p class="muted">会话压缩阈值：每方历史估算达到此值时压缩一次（当前战略记忆冻结为摘要、丢弃逐字历史，完整盘面每回合重发，固定前缀不变）。思考下限：开思考时单次输出至少给这么多（推理+落子 JSON 共用）。推理展示只影响对弈页推理面板保留多长，不影响发给模型的历史。</p>
+                <h3>内置教练</h3>
+                <div class="context-settings-grid">
+                  <label class="field">上下文窗口（上限，tokens）<input id="pref-ctx-coach-window" type="number" min="16000" max="2000000" step="1000"></label>
+                  <label class="field">摘要外保留（tokens）<input id="pref-ctx-coach-keep" type="number" min="1000" max="256000" step="500"></label>
+                  <label class="field">摘要输出上限（tokens）<input id="pref-ctx-coach-summary" type="number" min="256" max="32000" step="256"></label>
+                </div>
+                <div class="actions"><button id="context-settings-save" class="button primary compact" type="button">保存上下文设置</button><button id="context-settings-reset" class="button secondary compact" type="button">恢复默认值</button></div>
+                <p id="context-settings-note" class="muted" role="status"></p>
+              </div>
+            </article>
+            <article class="panel content-panel">
+              <div class="section-title"><h2>本地引擎与数据</h2></div>
+              <p id="settings-engine-state" class="muted">正在检查本地引擎。</p>
+              <ol id="settings-engine-steps" class="muted" hidden>
+                <li>打开项目根目录的 <code>llmboard.json</code>，找到 <code>"katago"</code> 段。</li>
+                <li>确认 <code>"enabled": true</code>，并把 <code>cwd</code>、<code>exe</code>、<code>model</code>、<code>config</code> 改为本机 KataGo 整合包的实际路径（相对路径以 <code>cwd</code> 为基准）。</li>
+                <li>关闭并重新运行本地服务（双击 <code>start_gui.bat</code>，或重新执行你启动服务的那条命令），KataGo 只在服务启动时读取配置。</li>
+                <li>回到本页点「重新检查引擎状态」，显示「可用」即可在人机对局与复盘中调用。</li>
+              </ol>
+              <div class="actions"><button id="engine-recheck" class="button secondary compact" type="button">重新检查引擎状态</button></div>
+              <p class="muted">练习记录、训练计划与测评报告保存在 <code>.llmboard/ai-studio.json</code>；模型提供商与 API key 保存在 <code>.llmboard/ai-providers.json</code>，只写入本机工作区。</p>
+              <a class="text-link" href="#match">打开对弈 →</a>
+            </article>
+          </div>
+          <div id="settings-models" class="settings-pane">
+            <article class="panel content-panel">
+              <div class="section-title"><h2>模型</h2></div>
+              <p class="muted">在提供商官网的控制台创建 API key 后填入编辑弹窗即可使用其模型（DeepSeek、OpenCode Go 或你自己的 OpenAI 兼容接口）；key 只保存在本机工作区。</p>
+              <div class="model-select" data-model-select>
+                <span class="model-caption">默认模型</span>
+                <div class="model-row">
+                  <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">未配置模型</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                  <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                </div>
+                <div class="model-menu" data-model-menu role="listbox" aria-label="选择模型" hidden></div>
+              </div>
+              <div id="provider-list" class="provider-list"></div>
+              <button id="provider-add" class="provider-add" type="button">+ 添加模型提供商</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="view-courses" hidden>
+      <header class="page-head"><div><h1>课程</h1><p>交互式微课：左边看页面，中间是棋盘，右侧随时问教练。</p></div><div class="actions"><button id="courses-refresh" class="button secondary compact" type="button">刷新</button></div></header>
+      <div id="courses-list" class="course-grid"><p class="empty">正在读取课程…</p></div>
+      <section class="panel course-author">
+        <div class="section-title"><h2>生成新课程</h2><span class="muted">按目标写一份微课，先审后发</span></div>
+        <div class="author-grid">
+          <label class="field">课程名<input id="gen-title" maxlength="40" placeholder="例如 吃子入门"></label>
+          <label class="field">知识点<input id="gen-concepts" maxlength="80" placeholder="逗号分隔, 例如 打吃、提子、气"></label>
+          <label class="field">已学内容（可选）<input id="gen-prereq" maxlength="80" placeholder="这节课之前应已学过什么，可留空"></label>
+          <label class="field">篇幅<select id="gen-mode">
+            <option value="auto" selected>由作者规划</option>
+            <option value="short">短课（6–8 页）</option>
+            <option value="standard">标准课（10–16 页）</option>
+            <option value="topic">专题课（18–28 页）</option>
+          </select></label>
+          <div class="model-select" data-model-select>
+            <span class="model-caption">生成模型</span>
+            <div class="model-row">
+              <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">未配置模型</span><svg><use href="#icon-chevron"/></svg></button>
+              <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg><use href="#icon-chevron"/></svg></button>
+            </div>
+            <div class="model-menu" data-model-menu role="listbox" aria-label="选择生成模型" hidden></div>
+          </div>
+          <label class="field wide">学习目标<textarea id="gen-goal" rows="2" maxlength="200" placeholder="这节课要学生学会什么, 用能做到的动作写"></textarea></label>
+        </div>
+        <div class="actions"><button id="gen-start" class="button primary compact" type="button">开始生成</button></div>
+        <div id="gen-status" class="gen-status" aria-live="polite"></div>
+      </section>
+    </section>
+    <section id="view-course" hidden>
+      <header class="page-head"><div><h1 id="course-title">课程</h1><p id="course-goal" class="muted"></p></div><div class="actions"><a class="button secondary compact" href="#courses">返回课程列表</a><button id="course-start" class="button primary compact" type="button">开始学习</button><button id="course-delete" class="button secondary compact danger" type="button">删除整课</button></div></header>
+      <div class="panel"><div class="section-title"><h2>目录</h2><span id="course-version" class="muted"></span></div><div id="course-outline" class="course-outline"></div></div>
+    </section>
+    <section id="view-learn" hidden>
+      <header class="page-head"><div><h1 id="learn-title">课程</h1><p id="learn-progress-text" class="muted"></p></div><div class="actions"><a class="button secondary compact" href="#courses">课程列表</a></div></header>
+      <div class="work-grid learn-grid">
+        <aside class="panel course-thumbs"><div class="section-title"><h2>页面</h2></div><div id="learn-thumbs" class="slide-thumbs"></div></aside>
+        <article class="panel content-panel">
+          <div class="panel-head"><div><h2 id="slide-title">课件</h2><p id="slide-narration" class="muted"></p></div><span id="slide-index" class="tag"></span></div>
+          <p id="slide-task" class="slide-task"></p>
+          <div id="slide-modebar" class="slide-modebar" role="group" aria-label="棋盘模式"></div>
+          <div class="board-stage" id="slide-board-stage"><canvas id="course-board" width="720" height="720" tabindex="0" aria-label="课程棋盘，方向键移动，回车选择"></canvas></div>
+          <div id="slide-demo-controls" class="slide-demo-controls" hidden></div>
+          <div id="slide-steps" class="slide-steps"></div>
+          <div id="slide-answer" class="slide-answer" hidden>
+            <label class="field" id="slide-answer-field">你的落点<input id="slide-answer-input" maxlength="8" placeholder="例如 D5"></label>
+            <span id="slide-answer-extra"></span>
+          </div>
+          <p id="slide-feedback" class="slide-feedback muted" aria-live="polite"></p>
+          <div class="slide-actions">
+            <button id="slide-prev" class="button secondary" type="button">上一页</button>
+            <button id="slide-replay" class="button secondary" type="button">重播</button>
+            <button id="slide-hint" class="button secondary" type="button">提示</button>
+            <button id="slide-submit" class="button primary" type="button">提交</button>
+            <button id="slide-next" class="button primary" type="button">下一页</button>
+          </div>
+        </article>
+        <div class="stack">
+          <article class="panel side-panel">
+            <div class="section-title"><h2>教练</h2><span id="learn-context-label" class="tag" hidden></span></div>
+            <div id="learn-context-chips" class="context-chips"></div>
+            <div id="learn-task-card" class="task-card" hidden></div>
+            <div id="learn-coach-thread" class="coach-thread"><p class="empty">问一句开始：这一步为什么不能直接提？</p></div>
+            <form id="learn-coach-form" class="coach-composer">
+              <div class="model-select" data-model-select>
+                <span class="model-caption">教练模型</span>
+                <div class="model-row">
+                  <button class="model-trigger" data-model-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-name">未配置模型</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                  <button class="model-trigger effort-trigger" data-effort-picker type="button" aria-haspopup="listbox" aria-expanded="false"><span class="model-effort">最高强度</span><svg class="chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                </div>
+                <div class="model-menu" data-model-menu role="listbox" aria-label="选择教练模型" hidden></div>
+              </div>
+              <label class="field">问教练<textarea id="learn-coach-question" rows="3" maxlength="500" placeholder="例如：为什么这里不能直接提？"></textarea></label>
+              <div class="actions"><button id="learn-coach-send" class="button primary" type="submit">发送 <svg><use href="#icon-arrow"/></svg></button></div>
+            </form>
+          </article>
+          <article class="panel side-panel"><div class="section-title"><h2>学习进度</h2></div><div id="learn-outcome"><p class="empty">还没有学习记录。</p></div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="harness-dialog">
+  <div class="section-title"><h2>Harness 接入指令</h2><form method="dialog"><button class="button secondary compact">关闭</button></form></div>
+  <p class="muted">Harness 棋手是外部程序（不是本页内置模型）：按下面的指令读取棋盘、把着法写回本对局。在项目目录运行。将 D4 换成着法，将 VERSION 换成观察结果的版本号。</p>
+  <div id="harness-commands" class="stack"></div>
+</dialog>
+<dialog id="accounts-dialog">
+  <div class="section-title"><h2>关联平台 ID</h2><form method="dialog"><button class="button secondary compact">关闭</button></form></div>
+  <p class="muted">勾选属于你的平台账号。勾选后，这些账号参与的对局会标成「我的」，并记录你执哪一方。只勾你自己的账号：同一盘棋里对手的账号不要勾，勾上会把对手的棋也认领为你的（已认领为你的账号会预先勾好）。列表里的「平台」来自棋谱文件本身的来源标注（如野狐导出的棋谱），没有来源标注的棋谱会显示为未关联平台。</p>
+  <div id="accounts-list" class="accounts-list"></div>
+  <p id="accounts-error" class="inline-error" role="status" hidden></p>
+  <div class="actions"><button id="accounts-save" class="button primary" type="button">保存并认领</button></div>
+</dialog>
+<dialog id="score-dialog">
+  <div class="section-title"><h2>终局点目</h2><form method="dialog"><button class="button secondary compact">关闭</button></form></div>
+  <div class="score-layout">
+    <div class="board-stage"><canvas id="score-board" aria-label="点目棋盘，点击棋子切换死活"></canvas></div>
+    <div class="score-side">
+      <div id="score-verdict" class="score-verdict"><p class="verdict-text">正在判断…</p></div>
+      <p class="muted">点击棋子切换死子标记，每次标记后重新点目。死子按中国规则（子空皆地）计。</p>
+      <table class="score-table">
+        <thead><tr><th></th><th><span class="stone black"></span> 黑</th><th><span class="stone white"></span> 白</th></tr></thead>
+        <tbody>
+          <tr><th>子</th><td id="score-b-stones"></td><td id="score-w-stones"></td></tr>
+          <tr><th>空</th><td id="score-b-territory"></td><td id="score-w-territory"></td></tr>
+          <tr><th>合计</th><td id="score-b-total"></td><td id="score-w-total"></td></tr>
+        </tbody>
+      </table>
+      <p id="score-summary" class="score-summary"></p>
+      <p id="score-engine" class="muted"></p>
+      <p id="score-error" class="inline-error" role="status" hidden></p>
+      <div class="actions">
+        <button id="score-reset" class="button secondary compact" type="button">恢复建议</button>
+        <button id="score-apply" class="button primary" type="button">写入结果并结束对局</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="provider-dialog">
+  <form id="provider-form" class="form">
+    <div class="section-title"><h2 id="provider-title">添加模型提供商</h2><button id="provider-cancel" class="button secondary compact" type="button">关闭</button></div>
+    <label class="field">名称<input id="provider-name" maxlength="60" required placeholder="例如 DeepSeek"></label>
+    <label class="field">类型<select id="provider-kind"><option value="deepseek">DeepSeek 官方</option><option value="opencode-go">OpenCode Go</option><option value="openai">OpenAI 兼容</option></select></label>
+    <label class="field">接口地址<input id="provider-base" maxlength="300" spellcheck="false" placeholder="留空则使用该类型的默认地址"></label>
+    <label class="field">API key<input id="provider-key" type="password" autocomplete="off" spellcheck="false" maxlength="256" placeholder="输入 API key"></label>
+    <div id="provider-key-clear-row" hidden><label class="check-field"><input id="provider-key-clear" type="checkbox"> 清除已保存的 API key（保存后生效，不用删除整个提供商）</label></div>
+    <p class="muted">API key 在提供商官网控制台创建，只保存在本机工作区的 <code>.llmboard/ai-providers.json</code>；留空保持已保存的 key，填写新值则替换。</p>
+    <div class="field">
+      <span>可用模型</span>
+      <div class="actions">
+        <button id="provider-refresh" class="button secondary compact" type="button">刷新模型列表</button>
+        <button id="provider-all" class="button secondary compact" type="button">全选</button>
+        <button id="provider-none" class="button secondary compact" type="button">清空</button>
+      </div>
+      <input id="provider-filter" autocomplete="off" aria-label="筛选模型名称或 ID" placeholder="筛选模型">
+      <div id="provider-models" class="model-checks"></div>
+      <div class="actions">
+        <input id="provider-manual" maxlength="120" autocomplete="off" spellcheck="false" aria-label="手动添加模型 ID（服务商返回的精确标识）" placeholder="手动添加模型 ID（服务商返回的精确标识）">
+        <button id="provider-manual-add" class="button secondary compact" type="button">添加</button>
+      </div>
+      <p class="muted">只有勾选的模型会出现在对弈、测评、解说和教练的模型选择里。「刷新模型列表」只预览、不会保存填写的内容，确认无误后点下方「保存」才生效。</p>
+    </div>
+    <p id="provider-error" class="inline-error" role="status" hidden></p>
+    <div class="actions"><button id="provider-save" class="button primary" type="submit">保存</button></div>
+  </form>
+</dialog>
+</body>
+</html>

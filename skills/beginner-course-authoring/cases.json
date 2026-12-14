@@ -1,0 +1,36 @@
+{
+  "skill": "beginner-course-authoring",
+  "note": "课件生成的回归基线: 同一份 CourseSpec 生成的课件必须继续通过这些检查。",
+  "cases": [
+    {
+      "id": "outline-covers-every-concept",
+      "input": {"goal": "学会找到最后一口气并提子", "concept_ids": ["liberties", "capture", "atari"]},
+      "expect": {"every_concept_has_practice_page": true, "page_count_in_range": true}
+    },
+    {
+      "id": "materials-are-verified",
+      "input": {"stones": {"b": ["D6"], "w": ["C6", "E6", "D7"]}, "turn": "w", "size": 9},
+      "expect": {"liberty_count": 1, "variation_captures": 1, "status": "ready"}
+    },
+    {
+      "id": "exercise-page-hides-the-answer",
+      "input": {"type": "exercise", "narration": "答案就是 F3。", "answer": "F3"},
+      "expect": {"review_status": "needs_review", "issue_severity": "error"}
+    },
+    {
+      "id": "hints-are-graded",
+      "input": {"type": "exercise", "hints": ["只有一级"]},
+      "expect": {"review_status": "needs_review"}
+    },
+    {
+      "id": "facts-follow-the-board",
+      "input": {"board_ref": "board-two-libs-01", "facts": {"liberty_count": 1}},
+      "expect": {"published_facts": 2, "issue_severity": "warning"}
+    },
+    {
+      "id": "long-variation-is-rejected",
+      "input": {"variation": {"moves": ["A1"], "count": 13}},
+      "expect": {"status": "needs_review"}
+    }
+  ]
+}

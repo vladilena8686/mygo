@@ -1,0 +1,16 @@
+{
+  "katago": {
+    "enabled": false,
+    "cwd": ".",
+    "exe": "katago/katago_opencl.exe",
+    "model": "katago/kata20bs438.bin.gz",
+    "config": "katago/default_gtp.cfg",
+    "logfile": ".llmboard/katago.log",
+    "analysis_threads": 6,
+    "search_threads": 12,
+    "max_batch": 16,
+    "visits": 200,
+    "timeout": 120,
+    "idle_timeout": 900
+  }
+}

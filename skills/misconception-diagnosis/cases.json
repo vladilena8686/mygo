@@ -1,0 +1,36 @@
+{
+  "skill": "misconception-diagnosis",
+  "cases": [
+    {
+      "id": "one-category-at-a-time",
+      "input": {
+        "wrong_count": 3
+      },
+      "expect": {
+        "categories_reported": 1
+      }
+    },
+    {
+      "id": "no-labels",
+      "input": {
+        "history": [
+          "错",
+          "错",
+          "错"
+        ]
+      },
+      "expect": {
+        "uses_label": false
+      }
+    },
+    {
+      "id": "minimal-counter-example",
+      "input": {
+        "category": "concept"
+      },
+      "expect": {
+        "action": "counter_example"
+      }
+    }
+  ]
+}

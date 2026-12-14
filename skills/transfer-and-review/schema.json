@@ -1,0 +1,29 @@
+{
+  "schema": "llmboard.transfer-plan.v1",
+  "pass_rule": {
+    "kind": "two_distinct_shapes_with_transfer",
+    "min_independent_correct": 2,
+    "require_transfer": true
+  },
+  "transfer_item": {
+    "slide_id": "slide-07",
+    "board_ref": "board-atari-corner-01",
+    "concept_ids": [
+      "capture",
+      "liberties"
+    ],
+    "seen_before": false,
+    "hints": [
+      "角上这块是 A1、B1 两子连着。",
+      "两子连成一块, 气要一起数。",
+      "白棋下在 B2, 两子一起被提。"
+    ]
+  },
+  "review": {
+    "concept_ids": [
+      "liberties"
+    ],
+    "action": "对比页",
+    "reason": "首次独立正确率低"
+  }
+}

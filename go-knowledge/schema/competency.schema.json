@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/competency.schema.json",
+  "title": "Competency (demonstrable ability, not a topic name)",
+  "type": "object",
+  "required": ["competency_id", "domain_id", "title", "description", "target_stage", "difficulty", "related_concept_ids", "prerequisite_competency_ids", "learning_objectives", "practice_methods", "assessment_methods", "mastery_criteria", "common_errors", "source_evidence", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "competency_id": {"type": "string", "pattern": "^comp\\.[a-z0-9_.]+$"},
+    "domain_id": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "target_stage": {"type": "integer", "minimum": 0, "maximum": 20},
+    "difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
+    "related_concept_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "prerequisite_competency_ids": {"type": "array", "items": {"type": "string"}},
+    "learning_objectives": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "practice_methods": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "assessment_methods": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "mastery_criteria": {"type": "object", "required": ["introduced", "practiced", "mastered"], "additionalProperties": true},
+    "common_errors": {"type": "array", "items": {"type": "string"}},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "review_status": {"type": "string", "enum": ["approved", "draft", "disputed", "rejected"]}
+  },
+  "$defs": {"evidence": {"type": "object", "required": ["source_id", "locator"], "additionalProperties": true, "properties": {"source_id": {"type": "string"}, "locator": {"type": "string"}, "supports": {"type": "string"}}}}
+}

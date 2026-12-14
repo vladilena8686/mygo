@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六席棋会 · 独立赛事管理</title>
+<style>
+:root{color-scheme:light;--paper:#f4f2ec;--white:#fffefa;--ink:#232d26;--muted:#7d837b;--line:#e1e2d8;--green:#324b3c;--sage:#e6ecdf;--gold:#a77b3d;--font:"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.6 var(--font)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button,a{-webkit-tap-highlight-color:transparent}input{min-width:0}a{color:inherit;text-decoration:none}svg{display:block;flex:none}button svg{pointer-events:none}
+.rail{position:fixed;inset:0 auto 0 0;width:198px;background:#23372c;color:#d9e1d5;padding:30px 19px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:10px;align-items:center;padding:0 9px}.brand-icon{width:32px;height:32px;position:relative;border:1px solid #8a9c80;border-radius:7px;background:repeating-linear-gradient(0deg,transparent,transparent 9px,#82947945 9px,#82947945 10px),repeating-linear-gradient(90deg,transparent,transparent 9px,#82947945 9px,#82947945 10px)}.brand-icon:before,.brand-icon:after{content:"";width:10px;height:10px;border-radius:50%;position:absolute;box-shadow:0 1px 3px #0004}.brand-icon:before{background:#eae5d5;top:5px;left:5px}.brand-icon:after{background:#101e16;bottom:5px;right:5px}.brand strong{font-size:19px;letter-spacing:3px;font-weight:550}.brand small{display:block;font-size:8px;letter-spacing:2.8px;color:#8fa38e}.rail-label{margin:43px 12px 13px;font-size:9px;letter-spacing:2px;color:#8ca18a}.round-nav{display:grid;gap:6px}.round-nav button{background:none;border:1px solid transparent;color:#a8b9a3;border-radius:7px;display:flex;align-items:center;text-align:left;padding:11px 12px;gap:10px}.round-nav button.active{background:#3a5140;border-color:#52694d;color:#f1f1de}.round-nav button:not(:disabled):hover{background:#354b3a}.round-nav button:disabled{opacity:.5}.round-num{font:12px Consolas,monospace;color:#8ea385}.round-name{font-size:12px}.round-nav small{margin-left:auto;font-size:9px;color:#aabc93}.rail-bottom{margin-top:auto;border-top:1px solid #496044;padding:17px 11px 0;color:#97ac91;font-size:10px}.rail-bottom b{display:block;font-size:11px;font-weight:500;color:#d0ddc6;margin-bottom:5px}.offline-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a5bd83;margin-right:6px}
+.workspace{margin-left:198px;padding:0 32px 35px;max-width:1760px}.topbar{height:69px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.crumb{color:var(--muted);font-size:11px}.crumb span{color:#b1b6aa;padding:0 10px}.toolbar{display:flex;align-items:center;gap:8px}.btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid #d8ddcf;border-radius:6px;padding:8px 12px;background:var(--white);color:#586353;font-size:11px;white-space:nowrap}.btn:hover:not(:disabled){border-color:#97a58b;background:#edf0e6}.btn.primary{background:var(--green);border-color:var(--green);color:#fffdf0;padding:10px 17px}.btn.primary:hover:not(:disabled){background:#405f4c}.btn.subtle{border-color:transparent;background:none;color:#77816f}.btn.danger{color:#9b5642}.hero{display:flex;justify-content:space-between;align-items:center;padding:28px 0 23px;gap:18px}.eyebrow{font:9px Consolas,monospace;color:var(--gold);letter-spacing:2.7px}.hero h1{font-size:28px;letter-spacing:2px;font-weight:550;line-height:1.4;margin:6px 0}.hero p{color:var(--muted);font-size:11px;margin:0}.hero-side{text-align:right;font-size:10px;color:var(--muted)}.save-state{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#647e54;font-size:10px;margin-bottom:6px}.save-state i{width:5px;height:5px;background:#7b9665;border-radius:50%}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.metric{border:1px solid var(--line);border-radius:8px;padding:12px 17px;background:#fbfaf5;display:flex;align-items:center;justify-content:space-between;gap:12px}.metric small{display:block;font-size:10px;color:var(--muted)}.metric b{font:27px/1.2 Georgia,"Times New Roman",serif;color:#344f39}.metric b span{font:12px var(--font);color:#929b89;margin-left:4px}.metric-caption{font-size:10px;color:#89917f;margin-top:2px}.metric-symbol{font:21px Georgia,serif;color:#a5b197}.columns{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:23px;align-items:start}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section-head h2{font-size:17px;letter-spacing:.5px;font-weight:550;margin:0}.section-head small{font:9px Consolas,monospace;color:#9a9f92;letter-spacing:1px}.section-subtitle{font-size:10px;color:var(--muted);margin:3px 0 0}.round-progress{font:11px Consolas,monospace;color:#70825f}.matches{display:grid;gap:12px}.match{border:1px solid var(--line);border-radius:9px;background:var(--white);overflow:hidden}.match.done{border-color:#ccd7bf}.match-head{background:#f9f9f3;border-bottom:1px solid #eceee3;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#86917e;letter-spacing:1px}.match-tag{font-size:9px;letter-spacing:0;color:#929989;display:flex;align-items:center;gap:5px}.match-tag:before{content:"";width:4px;height:4px;background:#b8bdae;border-radius:50%}.done .match-tag{color:#648153}.done .match-tag:before{background:#88a46f}.players{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:center;padding:12px 14px 10px}.player{display:flex;align-items:center;gap:9px;min-width:0}.player.white{flex-direction:row-reverse;text-align:right}.model-icon{width:33px;height:33px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:12px Georgia,serif;position:relative;flex:none}.stone{position:absolute;width:10px;height:10px;border:1px solid #fff;border-radius:50%;bottom:-2px;right:-2px;background:#24332a;box-shadow:0 1px 2px #0003}.white .stone{background:#fffdf5;border-color:#acb2a4}.player-info{min-width:0}.player-name{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-meta{font-size:8px;color:#929b8a;margin-top:2px}.versus{text-align:center;font:italic 12px Georgia,serif;color:#a9ad9e}.result-form{padding:0 14px 12px}.result-line{display:flex;gap:8px;align-items:center}.result-options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;min-width:0}.result-option{position:relative}.result-option input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.result-option span{display:block;text-align:center;font-size:10px;padding:5px 3px;border:1px solid #e1e4d8;border-radius:4px;background:#fffefa;color:#7f8876}.result-option input:checked+span{color:#354f39;border-color:#7c9668;background:#edf2e6;font-weight:600}.result-option input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}.result-form .btn{padding:5px 10px;font-size:10px}.details{display:flex;gap:6px;align-items:center;margin-top:7px}.details input{border:0;border-bottom:1px solid #e7e9df;background:transparent;outline:none;padding:3px 0;font-size:9px;color:#6b765f}.details input:focus{border-color:#9caa8c}.details input[name=detail]{flex:1}.details input[name=moves]{width:52px;text-align:right}.details .unit{font-size:9px;color:#9da591}.clear-result{border:0;background:none;font-size:9px;color:#9c907a;cursor:pointer;padding:2px 0 2px 8px}.recorded-detail{padding:0 14px 12px;color:#808d74;font-size:10px;display:flex;justify-content:space-between;gap:10px}.recorded-result{font-weight:600;color:#4f6c43}.next-panel{margin-top:14px;border:1px solid #d9e1ce;background:#e9efdf;border-radius:8px;padding:13px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.next-panel strong{font-size:11px;font-weight:500;color:#506a43}.next-panel p{font-size:9px;color:#859373;margin:2px 0 0}.next-actions{display:flex;gap:7px}.next-panel .btn{font-size:10px;padding:8px 12px}.ranking{background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:hidden}.ranking-head{padding:16px 16px 12px;display:flex;align-items:center;justify-content:space-between}.ranking-head h2{font-size:15px;font-weight:550;letter-spacing:.5px;margin:0}.ranking-head span{font-size:8px;color:#8b977e;border:1px solid #dfe5d4;padding:2px 6px;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:10px}th{font-weight:400;text-align:right;color:#969d8c;padding:7px 8px;background:#f7f8f1;font-size:8px}th:first-child,td:first-child{text-align:center;width:29px;padding-left:10px}th:nth-child(2),td:nth-child(2){text-align:left}th:last-child,td:last-child{padding-right:15px}td{padding:11px 8px;border-bottom:1px solid #eff0e7;text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.rank-num{color:#a4ab98;font:12px Georgia,serif}.rank-num.top{color:#a47f43}.table-model{font-size:10px;font-weight:500;display:block}.table-brand{font-size:8px;color:#9aa38c;display:block;margin-top:1px}.points{font:19px/1 Georgia,serif;color:#3b583f}.record{font-size:8px;color:#9a9f91}.ranking-note{font-size:9px;color:#8d9980;border-top:1px solid #e8ecdf;padding:10px 15px;line-height:1.8}.rules-card{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:16px;background:#eeeee5}.rules-card h3{font-size:11px;font-weight:550;margin:0 0 9px;color:#5c6d50}.rule-item{display:flex;justify-content:space-between;font-size:9px;color:#8b947e;margin-top:6px;gap:10px}.rule-item b{font-weight:400;color:#586b4b;text-align:right}.rules-foot{border-top:1px solid #dbe0d1;padding-top:9px;margin-top:11px;font-size:9px;color:#8d977f}.bottom-note{display:flex;justify-content:space-between;gap:15px;margin-top:25px;border-top:1px solid var(--line);padding-top:13px;font-size:9px;color:#9ca58f}.notice{border:1px solid #d8c79e;background:#f7f0dc;color:#8c703f;border-radius:7px;padding:11px 15px;font-size:11px;margin:15px 0}.notice button{margin-left:10px}.champion{border:1px solid #c5d1b3;background:linear-gradient(120deg,#e8efda,#f6f3e3);border-radius:9px;padding:22px;margin-bottom:20px}.champion .eyebrow{color:#8e763d}.champion h2{font-size:24px;font-weight:500;margin:5px 0}.champion p{color:#7f8e6d;font-size:11px;margin:0}.legend{display:flex;align-items:center;gap:8px;font-size:9px;color:#929b86}.legend i{width:5px;height:5px;border-radius:50%;background:#a7b68e}
+dialog{background:var(--white);border:1px solid #d4ddc7;border-radius:12px;color:var(--ink);padding:25px;width:min(560px,calc(100vw - 30px));box-shadow:0 22px 90px #1c2d2a33}dialog::backdrop{background:#20352b99;backdrop-filter:blur(4px)}dialog h2{font-size:22px;font-weight:500;margin:0 0 5px}.dialog-note{font-size:11px;color:var(--muted);margin:0 0 18px}.field{display:grid;gap:5px;font-size:10px;color:#7b876f;margin-bottom:12px}.field input,.field select{border:1px solid #d7dfcd;background:#f9faf4;border-radius:5px;padding:8px 10px;color:#3b4c30;width:100%;font-size:12px}.roster-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.finalist-option{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:6px;margin-bottom:7px;font-size:12px}.finalist-option input{accent-color:var(--green)}.finalist-option small{margin-left:auto;color:#98a08e;font-size:10px}.error{color:#a25c43;font-size:11px;margin-top:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#344c3b;color:#f4f4e5;border:1px solid #6c815c;border-radius:7px;padding:11px 20px;font-size:11px;box-shadow:0 4px 25px #0002;z-index:30;max-width:calc(100vw - 35px)}
+@media(min-width:1500px){.workspace{padding-left:52px;padding-right:52px}.columns{grid-template-columns:minmax(0,1fr) 380px}.players{padding:16px 20px 12px}.player-name{font-size:14px}.model-icon{width:39px;height:39px}.result-form{padding:0 20px 15px}.result-option span{padding:7px}.match-head{padding:10px 20px}}
+@media(max-width:1150px){.rail{width:170px;padding:28px 12px}.workspace{margin-left:170px;padding:0 22px 25px}.columns{grid-template-columns:minmax(0,1fr) 290px;gap:16px}.toolbar .btn{font-size:10px;padding:7px 9px}.players{padding-left:11px;padding-right:11px}.player-name{font-size:10px}.player{gap:7px}.model-icon{width:29px;height:29px}.result-form{padding-left:11px;padding-right:11px}td{padding:11px 6px}.table-model{font-size:9px}}
+@media(max-width:930px){.rail{width:75px;padding:25px 9px}.brand{padding:0;justify-content:center}.brand-text,.rail-label,.round-name,.round-nav small,.rail-bottom{display:none}.round-nav{margin-top:35px}.round-nav button{justify-content:center;padding:12px 5px}.workspace{margin-left:75px;padding:0 20px 25px}.columns{grid-template-columns:minmax(0,1fr) 284px;gap:15px}.hero h1{font-size:25px}.hero-side{display:none}.toolbar{gap:2px}.toolbar .btn.subtle{padding:7px 6px}.metric{padding:10px 13px}}
+@media(max-width:740px){.columns{grid-template-columns:1fr}.rail{width:60px}.workspace{margin-left:60px;padding:0 14px 25px}.brand-icon{width:28px;height:28px}.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 0;gap:8px}.crumb{font-size:9px}.toolbar{flex-wrap:wrap}.toolbar .btn{padding:6px 8px;font-size:9px}.hero{padding:23px 0 18px}.hero h1{font-size:23px}.metrics{gap:6px;margin-bottom:20px}.metric{padding:9px 10px}.metric b{font-size:23px}.metric small{font-size:8px}.metric-symbol{display:none}.metric-caption{font-size:8px}.model-icon{width:33px;height:33px}.player-name{font-size:11px}.next-panel{flex-wrap:wrap}.next-actions{margin-left:auto}.roster-fields{grid-template-columns:1fr}.bottom-note{flex-wrap:wrap}td{padding:12px}.table-model{font-size:12px}.rules-card{margin-top:12px}}
+.brand small{letter-spacing:1.7px}th{white-space:nowrap}th:first-child,td:first-child{width:36px;padding-left:9px;padding-right:7px}.result-option span{font-size:11px}.details input{font-size:10px}.table-model{font-size:11px}.match.dirty{border-color:#c6af7c}.match.dirty .match-tag{color:#aa8346}
+table{table-layout:fixed}th:nth-child(3){width:38px}th:nth-child(4){width:58px}th:nth-child(5){width:49px}.table-model{overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<aside class="rail">
+ <div class="brand"><div class="brand-icon" aria-hidden="true"></div><div class="brand-text"><strong>六席棋会</strong><small>SIX SEATS · GO CUP</small></div></div>
+ <div class="rail-label">TOURNAMENT / 赛程</div><nav class="round-nav" id="roundNav" aria-label="选择赛事轮次"></nav>
+ <div class="rail-bottom"><b><i class="offline-dot"></i>独立赛事记录</b>手工录入 · 本地保存<br>每一次交手，都有迹可循。</div>
+</aside>
+<main class="workspace">
+ <header class="topbar"><div class="crumb">赛事管理<span>/</span>LLM 围棋邀请赛</div><div class="toolbar"><button class="btn subtle" id="undoButton" title="恢复到上一次保存之前">↶ 撤销</button><button class="btn" id="exportButton">↓ 导出备份</button><button class="btn" id="importButton">↑ 导入备份</button><button class="btn" id="newButton">＋ 新赛事</button></div></header>
+ <div class="notice" id="storageNotice" role="alert" hidden></div>
+ <section class="hero"><div><div class="eyebrow">SIX MODELS. ONE BOARD.</div><h1 id="cupTitle">LLM 围棋邀请赛</h1><p id="cupSubtitle">六名选手 · 四轮瑞士赛 · 总积分排名</p></div><div class="hero-side"><div class="save-state" id="saveState"><i></i>正在读取本地记录</div><span id="cupDate"></span></div></section>
+ <section class="champion" id="champion" hidden></section>
+ <section class="metrics" aria-label="赛事进度"><div class="metric"><div><small>参赛席位 / PLAYERS</small><b>6<span>名</span></b><div class="metric-caption">六个模型家族，同场手谈</div></div><div class="metric-symbol">◉</div></div><div class="metric"><div><small>当前赛程 / STAGE</small><b id="stageMetric">01<span>/ 04</span></b><div class="metric-caption" id="stageCaption">瑞士赛 · 第一轮</div></div><div class="metric-symbol">▧</div></div><div class="metric"><div><small>已完成对局 / GAMES</small><b id="completedMetric">0<span>/ 12</span></b><div class="metric-caption" id="completedCaption">本轮还有 3 盘待录入</div></div><div class="metric-symbol">◷</div></div></section>
+ <div class="columns"><section><div class="section-head"><div><h2 id="roundTitle">第一轮 · 随机配对</h2><p class="section-subtitle" id="roundSubtitle">首轮独立抽签，黑白随机分配。</p></div><span class="round-progress" id="roundProgress">0 / 3 完成</span></div><div class="matches" id="matches"></div><div class="next-panel"><div><strong id="nextTitle">等待本轮结果</strong><p id="nextNote">三盘结果全部保存后，即可进入下一轮。</p></div><div class="next-actions"><button class="btn primary" id="nextButton" disabled>开始第二轮 →</button></div></div></section>
+ <aside><div class="ranking"><div class="ranking-head"><h2>实时积分榜</h2><span>瑞士赛积分</span></div><table aria-label="瑞士赛积分榜"><thead><tr><th>名次</th><th>选手</th><th>积分</th><th>胜·和·负</th><th>对手分</th></tr></thead><tbody id="standings"></tbody></table><div class="ranking-note">胜 1 分 · 和棋 0.5 分 · 负 0 分<br>同分依次比较对手分、并列组选手间成绩。<br>四轮后按此排名；完全相同则并列。</div></div><div class="rules-card"><h3>本届约定 <span style="float:right;color:#9da88d;font:9px Consolas,monospace">RULES v2.1</span></h3><div class="rule-item"><span>棋盘 / 规则</span><b>19 路 · 中国规则 · 贴 7.5 目</b></div><div class="rule-item"><span>赛制</span><b>4 轮瑞士赛 · 12 局</b></div><div class="rule-item"><span>第四轮</span><b>六人继续瑞士配对</b></div><div class="rule-item"><span>自动判胜约定</span><b>第 151 手起，连续 30 手</b></div><div class="rule-item"><span>同一方同时满足</span><b>胜率 &gt;99.5% · 领先 &gt;30 目</b></div><div class="rule-item"><span>KataGo 实际访问数</span><b>&gt;2000 · 最早第 180 手</b></div><div class="rules-foot">本面板手填比赛结果；额度暂停不记负。<br>黑白安排会随下一轮配对一起生成。</div></div></aside></div>
+ <details id="legacyArchive" class="rules-card" hidden><summary>赛制调整前的决赛记录（归档，不计入当前积分）</summary><div id="legacyRecords"></div></details>
+ <footer class="bottom-note"><span id="storageFoot">记录仅保存在当前浏览器 · 建议每轮导出 JSON 备份</span><span class="legend"><i></i>结果由裁判确认 · 四轮成绩累计排名</span></footer>
+</main>
+<dialog id="newDialog"><form id="newForm"><h2>新的一届，从这里开始</h2><p class="dialog-note">六名选手已按较新系列预置。创建后立即随机生成首轮三组对阵；现有赛事可通过撤销恢复。</p><label class="field">赛事名称<input name="title" maxlength="80" required value="LLM 围棋邀请赛 · 第一届"></label><div class="roster-fields" id="rosterFields"></div><div class="dialog-note">赛制固定：4 轮瑞士赛，共 12 局；六人参加全部四轮，按总积分排名。</div><div class="error" id="newError" role="alert" hidden></div><div class="dialog-actions"><button class="btn" type="button" id="cancelNew">取消</button><button class="btn primary" type="submit">随机配对，创建赛事 →</button></div></form></dialog>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden><div class="toast" id="toast" role="status" hidden></div>
+<script id="tournament-core">
+/* Pure tournament rules. Kept independent of storage, UI, game servers and models. */
+const Cup=(()=>{
+ "use strict";
+ const SCHEMA="llm-go-cup.v2",LEGACY_SCHEMA="llm-go-cup.v1",SWISS_ROUNDS=4;
+ const DEFAULT_PLAYERS=[
+  {id:"deepseek",brand:"DeepSeek",name:"DeepSeek V4.1 Flash",short:"DS",ink:"#32628c",bg:"#e4edf6"},
+  {id:"mimo",brand:"小米",name:"MiMo V2.6 Pro",short:"Mi",ink:"#ab663b",bg:"#f7e9dd"},
+  {id:"glm",brand:"智谱",name:"GLM-5.3 Flash",short:"GL",ink:"#6b6095",bg:"#ece8f5"},
+  {id:"qwen",brand:"阿里",name:"Qwen3.8 Flash",short:"Qw",ink:"#6c62a3",bg:"#efebfa"},
+  {id:"minimax",brand:"MiniMax",name:"MiniMax M3.1 Flash",short:"Mx",ink:"#94625d",bg:"#f3e8e4"},
+  {id:"gpt",brand:"OpenAI",name:"GPT-6.1 Sol",short:"GP",ink:"#477866",bg:"#e4efe7"}
+ ];
+ const clone=value=>JSON.parse(JSON.stringify(value));
+ const assert=(condition,message)=>{if(!condition)throw Error(message)};
+ const random=()=>globalThis.crypto?.getRandomValues?globalThis.crypto.getRandomValues(new Uint32Array(1))[0]/4294967296:Math.random();
+ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const now=()=>new Date().toISOString();
+ function shuffled(items,rng=random){const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));assert(j>=0&&j<=i,"抽签随机数无效");[result[i],result[j]]=[result[j],result[i]]}return result}
+ const done=round=>round.matches.every(match=>match.result!==null);
+ const pairKey=(a,b)=>[a,b].sort().join("|");
+ const score=(match,id)=>match.result===null?0:match.result==="draw"?.5:(match.result==="b"?match.black:match.white)===id?1:0;
+ function standings(cup){
+  const rows=cup.players.map(p=>({...p,points:0,wins:0,draws:0,losses:0,played:0,buchholz:0,head:0,black:0,white:0,opponents:[]}));
+  const map=new Map(rows.map(row=>[row.id,row]));
+  for(const round of cup.rounds.filter(r=>r.phase==="swiss"))for(const m of round.matches){
+   map.get(m.black).black++;map.get(m.white).white++;
+   if(m.result===null)continue;
+   for(const id of [m.black,m.white]){const row=map.get(id),s=score(m,id);row.played++;row.points+=s;row[s===1?"wins":s===.5?"draws":"losses"]++;row.opponents.push(id===m.black?m.white:m.black)}
+  }
+  for(const row of rows)row.buchholz=row.opponents.reduce((sum,id)=>sum+map.get(id).points,0);
+  // Mini-table among players tied on points and Buchholz keeps ordering transitive.
+  for(const round of cup.rounds.filter(r=>r.phase==="swiss"))for(const m of round.matches)if(m.result!==null){const a=map.get(m.black),b=map.get(m.white);if(a.points===b.points&&a.buchholz===b.buchholz){a.head+=score(m,a.id);b.head+=score(m,b.id)}}
+  rows.sort((a,b)=>b.points-a.points||b.buchholz-a.buchholz||b.head-a.head||cup.seedOrder.indexOf(a.id)-cup.seedOrder.indexOf(b.id));
+  rows.forEach((row,i)=>row.rank=i&&row.points===rows[i-1].points&&row.buchholz===rows[i-1].buchholz&&row.head===rows[i-1].head?rows[i-1].rank:i+1);
+  return rows;
+ }
+ function makeMatches(pairs,roundId){return pairs.map(([black,white],i)=>({id:roundId+"-m"+(i+1),black,white,result:null,detail:"",moves:null,updatedAt:null}))}
+ function create(title="LLM 围棋邀请赛 · 第一届",names=null,rng=random){
+  const players=clone(DEFAULT_PLAYERS);if(names)players.forEach((p,i)=>p.name=String(names[i]||"").trim());
+  const seedOrder=shuffled(players.map(p=>p.id),rng),pairs=[];
+  for(let i=0;i<6;i+=2)pairs.push(rng()<.5?[seedOrder[i],seedOrder[i+1]]:[seedOrder[i+1],seedOrder[i]]);
+  const cup={schema:SCHEMA,id:"cup-"+uid(),title:String(title).trim(),createdAt:now(),updatedAt:now(),rules:{swissRounds:SWISS_ROUNDS,boardSize:19,komi:7.5,referee:"2.1"},players,seedOrder,status:"active",rounds:[{id:"r1",number:1,phase:"swiss",createdAt:now(),matches:makeMatches(pairs,"r1")}]};
+  validate(cup);return cup;
+ }
+ function result(cup,matchId,outcome,detail="",moves=null){
+  assert(cup.status==="active","赛事已结束，可先撤销结束操作");
+  assert([null,"b","w","draw"].includes(outcome),"请选择黑胜、白胜或和棋");
+  const next=clone(cup),round=next.rounds.at(-1),match=round.matches.find(m=>m.id===matchId);
+  assert(match,"历史轮次已锁定；如需更正，请撤销后续轮次");
+  assert(typeof detail==="string"&&detail.length<=200,"结果说明最多 200 字");
+  assert(moves===null||(Number.isInteger(moves)&&moves>=0&&moves<=10000),"手数须为 0–10000 的整数");
+  Object.assign(match,{result:outcome,detail:detail.trim(),moves,updatedAt:now()});next.updatedAt=now();validate(next);return next;
+ }
+ function swissPairings(cup){
+  const rows=standings(cup),map=new Map(rows.map(r=>[r.id,r])),seen=new Set(),colors=new Map(cup.players.map(p=>[p.id,[]]));
+  for(const r of cup.rounds.filter(r=>r.phase==="swiss"))for(const m of r.matches){seen.add(pairKey(m.black,m.white));colors.get(m.black).push("b");colors.get(m.white).push("w")}
+  const orientation=(black,white)=>{
+   let imbalance=0,consecutive=0;
+   for(const [id,color] of [[black,"b"],[white,"w"]]){const row=map.get(id),history=colors.get(id);imbalance+=Math.abs(row.black-row.white+(color==="b"?1:-1));if(history.at(-1)===color)consecutive++;if(history.length>=2&&history.at(-1)===color&&history.at(-2)===color)consecutive+=100}
+   return [imbalance,consecutive];
+  };
+  const compare=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]-b[i]}return 0};
+  let best=null;
+  function search(ids,pairs,quality){
+   if(!ids.length){if(!best||compare(quality,best.quality)<0)best={pairs,quality};return}
+   const a=ids[0];for(let j=1;j<ids.length;j++){const b=ids[j],repeat=seen.has(pairKey(a,b))?1:0;if(repeat&&cup.rounds.length<3)continue;
+    for(const [black,white] of [[a,b],[b,a]]){const [imbalance,consecutive]=orientation(black,white);search(ids.slice(1).filter(id=>id!==b),[...pairs,[black,white]],[quality[0]+repeat,quality[1]+Math.abs(map.get(a).points-map.get(b).points),quality[2]+imbalance,quality[3]+consecutive])}
+   }
+  }
+  search(rows.map(r=>r.id),[],[0,0,0,0]);assert(best,"无法生成合法配对，请导出记录检查");return best.pairs;
+ }
+ function advanceSwiss(cup){
+  const current=cup.rounds.at(-1);assert(cup.status==="active"&&current.phase==="swiss"&&current.number<SWISS_ROUNDS,"当前阶段不能生成下一轮瑞士赛");assert(done(current),"请先保存本轮全部三盘结果");
+  const next=clone(cup),number=current.number+1,id="r"+number;next.rounds.push({id,number,phase:"swiss",createdAt:now(),matches:makeMatches(swissPairings(cup),id)});next.updatedAt=now();validate(next);return next;
+ }
+ function qualification(cup){const rows=standings(cup),cutoff=rows[1].rank;return{rows,required:rows.filter(r=>r.rank<cutoff).map(r=>r.id),eligible:rows.filter(r=>r.rank===cutoff).map(r=>r.id),tied:rows.filter(r=>r.rank<=cutoff).length>2}}
+ function finalScores(cup){return(cup.finalists||[]).map(id=>({...cup.players.find(p=>p.id===id),points:cup.rounds.filter(r=>r.phase!=="swiss").reduce((sum,r)=>sum+r.matches.reduce((n,m)=>n+score(m,id),0),0)}))}
+ function finish(cup){assert(cup.status==="active"&&cup.rounds.length===SWISS_ROUNDS&&done(cup.rounds.at(-1)),"请完成四轮瑞士赛全部结果后结束赛事");const next=clone(cup);next.status="finished";next.updatedAt=now();validate(next);return next}
+ // Validate v1 before migration so corrupt backups cannot become valid by conversion.
+ function validateLegacy(cup){
+  assert(cup&&typeof cup==="object"&&cup.schema===LEGACY_SCHEMA,"不是本面板支持的旧版赛事备份");
+  assert(typeof cup.id==="string"&&cup.id.length>0&&cup.id.length<=100,"赛事 ID 无效");assert(typeof cup.title==="string"&&cup.title.trim()&&cup.title.length<=80,"赛事名称须为 1–80 字");
+  assert(["active","finished"].includes(cup.status),"赛事状态无效");assert(cup.rules?.swissRounds===3&&cup.rules?.boardSize===19&&cup.rules?.komi===7.5&&cup.rules?.referee==="2.1","备份的比赛规则不匹配");
+  assert(typeof cup.createdAt==="string"&&Number.isFinite(Date.parse(cup.createdAt))&&typeof cup.updatedAt==="string"&&Number.isFinite(Date.parse(cup.updatedAt)),"赛事时间无效");
+  assert(Array.isArray(cup.players)&&cup.players.length===6,"赛事必须恰好包含六名选手");
+  for(const p of cup.players){assert(typeof p.id==="string"&&/^[a-z0-9_-]{1,50}$/i.test(p.id),"选手 ID 无效");assert(typeof p.name==="string"&&p.name.trim()&&p.name.length<=60,"选手名称须为 1–60 字");assert(typeof p.brand==="string"&&p.brand.length<=40,"厂商名称无效")}
+  const ids=cup.players.map(p=>p.id);assert(new Set(ids).size===6&&new Set(cup.players.map(p=>p.name.trim().toLowerCase())).size===6,"选手 ID 或名称不能重复");
+  assert(Array.isArray(cup.seedOrder)&&cup.seedOrder.length===6&&new Set(cup.seedOrder).size===6&&cup.seedOrder.every(id=>ids.includes(id)),"首轮抽签记录无效");
+  assert(Array.isArray(cup.rounds)&&cup.rounds.length>=1&&cup.rounds.length<=5,"赛事轮次数无效");
+  const matchIds=new Set(),seenPairs=new Set();
+  for(const [index,r] of cup.rounds.entries()){
+   const expectedPhase=index<3?"swiss":index===3?"final":"tiebreak",expectedId=index<3?"r"+(index+1):index===3?"final":"tiebreak";
+   assert(r?.phase===expectedPhase&&r.id===expectedId&&r.number===(index<3?index+1:1),"轮次阶段或顺序无效");assert(Array.isArray(r.matches)&&r.matches.length===(index<3?3:2),"每轮对局数量无效");
+   if(index>0)assert(done(cup.rounds[index-1]),"上一轮尚未完成，不能存在后续轮次");
+   const appeared=[];
+   for(const [mi,m] of r.matches.entries()){
+    assert(m&&m.id===r.id+"-m"+(mi+1)&&!matchIds.has(m.id),"对局 ID 或顺序无效");matchIds.add(m.id);
+    assert(ids.includes(m.black)&&ids.includes(m.white)&&m.black!==m.white,"对局选手无效");assert([null,"b","w","draw"].includes(m.result),"对局结果只能为黑胜、白胜、和棋或未完成");
+    assert(typeof m.detail==="string"&&m.detail.length<=200,"对局说明无效");assert(m.moves===null||(Number.isInteger(m.moves)&&m.moves>=0&&m.moves<=10000),"对局手数无效");
+    if(index<3){const key=pairKey(m.black,m.white);assert(!seenPairs.has(key),"瑞士赛不能重复交手");seenPairs.add(key);appeared.push(m.black,m.white)}
+    else assert(Array.isArray(cup.finalists)&&cup.finalists.length===2&&cup.finalists.includes(m.black)&&cup.finalists.includes(m.white),"决赛选手与入围名单不匹配");
+   }
+   if(index<3)assert(new Set(appeared).size===6,"每轮每名选手只能出场一次");
+   else{assert(r.matches[0].black===r.matches[1].white&&r.matches[0].white===r.matches[1].black,"决赛两局必须交换黑白");if(index===4){const scores=finalScores({...cup,rounds:cup.rounds.slice(0,4)});assert(scores[0].points===scores[1].points,"决赛未平分时不能加赛")}}
+  }
+  if(cup.rounds.length<=3)assert(cup.finalists===null,"瑞士赛期间不应提前指定决赛名单");
+  else{const prefix={...cup,rounds:cup.rounds.slice(0,3)},q=qualification(prefix),allowed=[...q.required,...q.eligible];assert(new Set(cup.finalists).size===2&&cup.finalists.every(id=>allowed.includes(id))&&q.required.every(id=>cup.finalists.includes(id)),"决赛名单不符合瑞士赛排名");assert(typeof cup.qualificationNote==="string"&&cup.qualificationNote.trim()&&cup.qualificationNote.length<=200,"缺少决赛入围依据")}
+  if(cup.status==="finished")assert(cup.rounds.length>=4&&done(cup.rounds.at(-1)),"未完成决赛的赛事不能标记结束");
+  return cup;
+ }
+ function validate(cup){
+  assert(cup&&cup.schema===SCHEMA,"不是本面板支持的四轮瑞士赛备份");
+  assert(cup.rules?.swissRounds===SWISS_ROUNDS,"备份的比赛规则不匹配");
+  assert(Array.isArray(cup.rounds)&&cup.rounds.length>=1&&cup.rounds.length<=SWISS_ROUNDS,"赛事轮次数无效");
+  assert(["active","finished"].includes(cup.status),"赛事状态无效");
+  const prefix={...cup,schema:LEGACY_SCHEMA,rules:{...cup.rules,swissRounds:3},status:"active",finalists:null,qualificationNote:"",rounds:cup.rounds.slice(0,3)};
+  validateLegacy(prefix);
+  if(cup.rounds.length===4){
+   assert(done(cup.rounds[2]),"上一轮尚未完成，不能存在后续轮次");
+   const round=cup.rounds[3];assert(round?.phase==="swiss"&&round.id==="r4"&&round.number===4,"第四轮必须是瑞士赛");
+   assert(Array.isArray(round.matches)&&round.matches.length===3,"每轮对局数量无效");
+   const ids=cup.players.map(p=>p.id),appeared=[];
+   for(const [i,m] of round.matches.entries()){
+    assert(m&&m.id==="r4-m"+(i+1),"对局 ID 或顺序无效");assert(ids.includes(m.black)&&ids.includes(m.white)&&m.black!==m.white,"对局选手无效");appeared.push(m.black,m.white);
+    assert([null,"b","w","draw"].includes(m.result),"对局结果只能为黑胜、白胜、和棋或未完成");
+    assert(typeof m.detail==="string"&&m.detail.length<=200,"对局说明无效");assert(m.moves===null||(Number.isInteger(m.moves)&&m.moves>=0&&m.moves<=10000),"对局手数无效");
+   }
+   assert(new Set(appeared).size===6,"每轮每名选手只能出场一次");
+   const priorPairs=new Set(prefix.rounds.flatMap(r=>r.matches.map(m=>pairKey(m.black,m.white))));
+   const repeatCount=pairs=>pairs.filter(([a,b])=>priorPairs.has(pairKey(a,b))).length;
+   assert(repeatCount(round.matches.map(m=>[m.black,m.white]))===repeatCount(swissPairings(prefix)),"第四轮必须尽量避免重复对手");
+  }
+  if(cup.status==="finished")assert(cup.rounds.length===SWISS_ROUNDS&&done(cup.rounds.at(-1)),"未完成四轮瑞士赛的赛事不能标记结束");
+  if(cup.previousFormat!==undefined)validateLegacy(cup.previousFormat);
+  return cup;
+ }
+ function migrate(cup){
+  if(cup?.schema===SCHEMA){validate(cup);return clone(cup)}
+  validateLegacy(cup);
+  const next=clone(cup);next.schema=SCHEMA;next.rules.swissRounds=SWISS_ROUNDS;next.status="active";next.rounds=next.rounds.filter(r=>r.phase==="swiss");
+  delete next.finalists;delete next.qualificationNote;
+  if(cup.rounds.some(r=>r.phase!=="swiss"))next.previousFormat=clone(cup);
+  validate(next);return next;
+ }
+ function repeatedMatches(cup,round){const previous=cup.rounds.slice(0,cup.rounds.indexOf(round)),seen=new Set(previous.flatMap(r=>r.matches.map(m=>pairKey(m.black,m.white))));return round.matches.filter(m=>seen.has(pairKey(m.black,m.white))).map(m=>m.id)}
+ function pairingBasis(cup,number){
+  const name=id=>cup.players.find(p=>p.id===id).name.trim().toLowerCase();
+  return JSON.stringify(cup.rounds.filter(r=>r.number<number).flatMap(r=>r.matches.map(m=>[r.number,[name(m.black),name(m.white)].sort(),m.result===null?null:m.result==="draw"?"draw":name(m.result==="b"?m.black:m.white)])).sort((a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);return x<y?-1:x>y?1:0}));
+ }
+ function applyPairingPlan(cup,plan){
+  validate(cup);
+  assert(plan?.format==="llm-go-cup.pairing.v1"&&plan.round===SWISS_ROUNDS,"配对方案格式无效，仅支持第四轮");
+  assert(cup.status==="active"&&[3,4].includes(cup.rounds.length)&&done(cup.rounds[2]),"请先保存前三轮全部结果，再调整第四轮");
+  const current=cup.rounds[3];assert(!current||current.matches.every(m=>m.result===null&&!m.detail&&m.moves===null),"第四轮已有结果或记录，不能直接替换配对；请先撤销相关操作");
+  assert(typeof plan.basis==="string"&&plan.basis===pairingBasis(cup,plan.round),"方案对应的前三轮对阵或结果与当前赛事不同，已停止导入");
+  assert(typeof plan.reason==="string"&&plan.reason.trim()&&plan.reason.length<=200,"配对调整须填写 1–200 字说明");
+  assert(Array.isArray(plan.matches)&&plan.matches.length===3,"第四轮方案须包含三组对阵");
+  const resolve=value=>{assert(typeof value==="string","配对选手名称无效");const p=cup.players.find(p=>p.name.trim().toLowerCase()===value.trim().toLowerCase());assert(p,"方案选手不在当前参赛名单："+value);return p.id};
+  const pairs=plan.matches.map(m=>[resolve(m.black),resolve(m.white)]),next=clone(cup);
+  const round={id:"r4",number:4,phase:"swiss",createdAt:now(),matches:makeMatches(pairs,"r4")};
+  next.rounds=[...next.rounds.slice(0,3),round];next.updatedAt=now();
+  next.pairingChanges=[...(next.pairingChanges||[]),{at:next.updatedAt,round:4,reason:plan.reason.trim(),previousRound:current?clone(current):null}];
+  validate(next);return next;
+ }
+ return{SCHEMA,SWISS_ROUNDS,DEFAULT_PLAYERS,clone,uid,create,result,standings,done,advanceSwiss,swissPairings,finish,validate,migrate,repeatedMatches,pairingBasis,applyPairingPlan};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Cup;
+</script>
+<script id="tournament-ui">
+(()=>{
+ "use strict";
+ const $=id=>document.getElementById(id),KEY="llmboard.independent-cup.v1";
+ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let envelope=null,selected=null,toastTimer=null,externalChange=false,storageAvailable=true,corruptRaw=null,drafts=new Map();
+ const roundNames=["一","二","三","四"],phaseName=r=>"第"+roundNames[r.number-1]+"轮";
+ function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4000)}
+ function download(text,name){const url=URL.createObjectURL(new Blob([text],{type:"application/json;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ function notice(message,reload=false){$("storageNotice").textContent=message;$("storageNotice").hidden=false;if(reload){const button=document.createElement("button");button.className="btn";button.textContent="载入最新记录";button.onclick=()=>location.reload();$("storageNotice").append(button)}}
+ function stored(){try{return localStorage.getItem(KEY)}catch{storageAvailable=false;return null}}
+ function write(candidate){
+  const raw=stored();
+  if(externalChange||(raw&&envelope&&JSON.parse(raw).revision!==envelope.revision))throw Error("赛事已在另一窗口更新，请先载入最新记录");
+  try{localStorage.setItem(KEY,JSON.stringify(candidate));storageAvailable=true}catch{storageAvailable=false;notice("浏览器未能写入本地存储。当前改动仅在此页面，请立即导出备份，关闭前妥善保存。")}
+  envelope=candidate;externalChange=false;
+ }
+ function commit(next,message,preserveDrafts=false){
+  Cup.validate(next);
+  const history=envelope?[...(envelope.undo||[]),Cup.clone(envelope.tournament)].slice(-30):[];
+  write({format:"llm-go-cup.store.v1",revision:Cup.uid(),savedAt:new Date().toISOString(),tournament:next,undo:history});if(!preserveDrafts)drafts.clear();selected=next.rounds.at(-1).id;render();if(message)toast(message);
+ }
+ function saveLabel(){const time=new Date(envelope.savedAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});$("saveState").innerHTML="<i></i>"+(storageAvailable?"已自动保存 · "+time:"未写入本地 · 请导出备份");$("undoButton").disabled=!(envelope.undo||[]).length||externalChange}
+ function playerMarkup(cup,id,color){const p=cup.players.find(p=>p.id===id),fallback=Cup.DEFAULT_PLAYERS[cup.players.indexOf(p)];return'<div class="player '+(color==="w"?"white":"black")+'"><div class="model-icon" style="background:'+fallback.bg+';color:'+fallback.ink+'">'+esc(fallback.short)+'<i class="stone"></i></div><div class="player-info"><div class="player-name" title="'+esc(p.name)+'">'+esc(p.name)+'</div><div class="player-meta">'+esc(p.brand)+' · '+(color==="b"?"执黑 / BLACK":"执白 / WHITE")+'</div></div></div>'}
+ function matchMarkup(cup,round,m,index){
+  const editable=round.id===cup.rounds.at(-1).id&&cup.status==="active"&&!externalChange;
+  const draft=editable&&drafts.get(m.id),shown=draft?{...m,result:draft.outcome,detail:draft.detail,moves:draft.moves===""?null:draft.moves}:m;
+  const resultName=m.result==="b"?"黑方胜":m.result==="w"?"白方胜":m.result==="draw"?"和棋":"待录入";
+  const choices=[["b","黑胜"],["draw","和棋"],["w","白胜"]].map(([v,label])=>'<label class="result-option"><input type="radio" name="outcome" value="'+v+'" aria-label="'+label+'" '+(shown.result===v?"checked ":"")+(editable?"":"disabled ")+'required><span>'+label+'</span></label>').join("");
+  return'<article class="match '+(m.result!==null?"done ":"")+(draft?"dirty":"")+'" data-match="'+esc(m.id)+'"><div class="match-head"><span>BOARD '+String(index+1).padStart(2,"0")+' / '+esc(phaseName(round))+'</span><span class="match-tag">'+(draft?"有未保存修改":resultName)+'</span></div><div class="players">'+playerMarkup(cup,m.black,"b")+'<div class="versus">vs</div>'+playerMarkup(cup,m.white,"w")+'</div>'+(editable?'<form class="result-form" data-match-id="'+esc(m.id)+'"><div class="result-line"><div class="result-options" role="group" aria-label="第 '+(index+1)+' 台结果">'+choices+'</div><button type="submit" class="btn">'+(m.result!==null?"更新结果":"保存结果")+'</button></div><div class="details"><input name="detail" maxlength="200" aria-label="第 '+(index+1)+' 台结果说明" value="'+esc(shown.detail)+'" placeholder="结果说明，如：B+R / 自动判胜 / 白胜 3.5 目"><input name="moves" type="number" min="0" max="10000" step="1" aria-label="第 '+(index+1)+' 台手数" value="'+esc(shown.moves??"")+'" placeholder="手数"><span class="unit">手</span>'+(m.result!==null?'<button type="button" class="clear-result" data-clear="'+esc(m.id)+'">清除</button>':"")+'</div></form>':'<div class="recorded-detail"><span>'+esc(m.detail||(m.result===null?"尚未录入结果":"裁判已确认"))+(m.moves!==null?" · "+m.moves+" 手":"")+'</span><span class="recorded-result">'+resultName+'</span></div>')+'</article>';
+ }
+ function updateNext(){
+  const cup=envelope.tournament,current=cup.rounds.at(-1),complete=Cup.done(current),finished=cup.status==="finished",last=current.number===Cup.SWISS_ROUNDS;
+  $("nextButton").disabled=!complete||finished||externalChange||drafts.size>0;
+  $("nextButton").textContent=finished?"赛事已结束":last?"确认排名，结束赛事":"开始第"+roundNames[current.number]+"轮 →";
+  $("nextTitle").textContent=drafts.size?"还有未保存的修改":finished?"本届赛事已结束":!complete?"等待本轮结果":last?"四轮结果已齐，等待确认排名":"本轮结果已齐";
+  $("nextNote").textContent=drafts.size?"请保存或清除各盘修改后，再进入下一轮。":finished?"可导出完整赛事记录，或新建下一届。":!complete?"保存全部三盘结果后，才可继续。":last?"按四轮总积分、对手分、并列组相互成绩排名；完全相同则并列。":"下一轮仍由六人参加瑞士配对；进入后本轮锁定，可通过撤销返回。";
+ }
+ function render(){
+  if(!envelope)return;
+  const cup=envelope.tournament,current=cup.rounds.at(-1),view=cup.rounds.find(r=>r.id===selected)||current,finished=cup.status==="finished",completed=cup.rounds.flatMap(r=>r.matches).filter(m=>m.result!==null).length;
+  $("cupTitle").textContent=cup.title;$("cupDate").textContent=new Date(cup.createdAt).toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric"})+" · 本地赛事";
+  $("cupSubtitle").textContent="六名选手 · 四轮瑞士赛 · 总积分排名"+(finished?" · 已结束":"");
+  $("stageMetric").innerHTML=String(current.number).padStart(2,"0")+'<span>/ 04</span>';
+  $("stageCaption").textContent="瑞士赛 · "+phaseName(current)+(finished?" · 已完赛":"");
+  $("completedMetric").innerHTML=completed+'<span>/ 12</span>';
+  $("completedCaption").textContent=finished?"所有结果已确认":Cup.done(current)?"本轮结果已齐，可进入下一阶段":"本轮还有 "+current.matches.filter(m=>m.result===null).length+" 盘待录入";
+  const nav=[1,2,3,4].map(n=>({id:"r"+n,label:"瑞士赛第"+roundNames[n-1]+"轮",num:"0"+n}));
+  $("roundNav").innerHTML=nav.map(item=>{const r=cup.rounds.find(r=>r.id===item.id);return'<button '+(r?"":"disabled ")+'class="'+(view.id===item.id?"active":"")+'" data-round="'+item.id+'" aria-label="'+item.label+'"><span class="round-num">'+item.num+'</span><span class="round-name">'+item.label+'</span><small>'+(r?(Cup.done(r)?"已完成":"进行中"):"待开始")+'</small></button>'}).join("");
+  $("roundTitle").textContent=phaseName(view)+(view.number===1?" · 随机配对":" · 按积分配对");
+  const repeated=Cup.repeatedMatches(cup,view).length;
+  $("roundSubtitle").textContent=view.number===1?"首轮随机抽签；每名选手只出场一次。":repeated?"剩余对手无法组成完整三组，采用最少 "+repeated+" 组重复对阵；再按积分及黑白平衡配对。":"避免重复对手，优先同分交手，尽量平衡黑白。";
+  $("roundProgress").textContent=view.matches.filter(m=>m.result!==null).length+" / "+view.matches.length+" 完成";
+  $("matches").innerHTML=view.matches.map((m,i)=>matchMarkup(cup,view,m,i)).join("");
+  $("standings").innerHTML=Cup.standings(cup).map(p=>'<tr><td><span class="rank-num '+(p.rank<=2?"top":"")+'">'+(p.played?String(p.rank).padStart(2,"0"):"—")+'</span></td><td title="'+esc(p.name)+' · 执黑 '+p.black+' 次，执白 '+p.white+' 次"><span class="table-model">'+esc(p.name)+'</span><span class="table-brand">'+esc(p.brand)+'</span></td><td><span class="points">'+p.points+'</span></td><td><span class="record">'+p.wins+' · '+p.draws+' · '+p.losses+'</span></td><td>'+p.buchholz+'</td></tr>').join("");
+  updateNext();const scores=Cup.standings(cup);
+  $("champion").hidden=!finished;if(finished){const winners=scores.filter(p=>p.rank===1);$("champion").innerHTML='<div class="eyebrow">'+(winners.length>1?"JOINT CHAMPIONS":"THE CHAMPION")+'</div><h2>'+winners.map(p=>esc(p.name)).join(" ＆ ")+'</h2><p>'+(winners.length>1?"并列冠军":"本届冠军")+' · 四轮总积分 '+winners[0].points+' 分 · 共完成 '+completed+' 局</p>'}
+  $("legacyArchive").hidden=!cup.previousFormat;if(cup.previousFormat){const old=cup.previousFormat;$("legacyRecords").innerHTML=old.rounds.filter(r=>r.phase!=="swiss").flatMap(r=>r.matches.map(m=>'<p>'+esc(r.phase==="final"?"旧决赛":"旧加赛")+' · '+esc(old.players.find(p=>p.id===m.black).name)+'（黑） vs '+esc(old.players.find(p=>p.id===m.white).name)+'（白） · '+({b:"黑胜",w:"白胜",draw:"和棋"}[m.result]||"未录入")+(m.detail?' · '+esc(m.detail):'')+(m.moves!==null?' · '+m.moves+' 手':'')+'</p>')).join("")}
+  saveLabel();
+ }
+ function openNew(){const cup=envelope?.tournament;$("newForm").reset();$("newError").hidden=true;$("rosterFields").innerHTML=Cup.DEFAULT_PLAYERS.map((p,i)=>'<label class="field">'+esc(p.brand)+'<input name="player'+i+'" maxlength="60" required value="'+esc(p.name)+'"></label>').join("");if(cup)$("newForm").elements.title.value=cup.title.replace(/第[一二三四五六七八九十\d]+届/,"下一届");$("newDialog").showModal()}
+ $("matches").addEventListener("input",event=>{const form=event.target.closest(".result-form");if(!form)return;const fields=new FormData(form),id=form.dataset.matchId,m=envelope.tournament.rounds.at(-1).matches.find(m=>m.id===id),draft={outcome:fields.get("outcome"),detail:fields.get("detail"),moves:fields.get("moves")};if(draft.outcome===m.result&&draft.detail===m.detail&&draft.moves===String(m.moves??""))drafts.delete(id);else drafts.set(id,draft);form.closest(".match").classList.toggle("dirty",drafts.has(id));form.closest(".match").querySelector(".match-tag").textContent=drafts.has(id)?"有未保存修改":m.result==="b"?"黑方胜":m.result==="w"?"白方胜":m.result==="draw"?"和棋":"待录入";updateNext()});
+ $("matches").addEventListener("submit",event=>{event.preventDefault();const form=event.target;if(!form.matches(".result-form"))return;const fields=new FormData(form),value=fields.get("moves"),previousDraft=drafts.get(form.dataset.matchId);try{const next=Cup.result(envelope.tournament,form.dataset.matchId,fields.get("outcome"),fields.get("detail"),value===""?null:Number(value));drafts.delete(form.dataset.matchId);commit(next,"结果已保存，积分榜已更新",true)}catch(error){if(previousDraft)drafts.set(form.dataset.matchId,previousDraft);toast(error.message)}});
+ $("matches").addEventListener("click",event=>{const button=event.target.closest("[data-clear]");if(!button)return;try{const next=Cup.result(envelope.tournament,button.dataset.clear,null);drafts.delete(button.dataset.clear);commit(next,"已清除本盘结果，可重新录入",true)}catch(error){toast(error.message)}});
+ $("roundNav").addEventListener("click",event=>{const button=event.target.closest("[data-round]");if(!button||button.disabled)return;selected=button.dataset.round;render()});
+ $("nextButton").onclick=()=>{try{const cup=envelope.tournament;if(cup.rounds.length<Cup.SWISS_ROUNDS)commit(Cup.advanceSwiss(cup),"下一轮瑞士配对已生成");else commit(Cup.finish(cup),"四轮瑞士赛已结束，最终排名已保存")}catch(error){toast(error.message)}};
+ $("newButton").onclick=openNew;$("cancelNew").onclick=()=>$("newDialog").close();
+ $("newForm").onsubmit=event=>{event.preventDefault();try{const fields=new FormData(event.target),names=Cup.DEFAULT_PLAYERS.map((p,i)=>fields.get("player"+i));if(corruptRaw!==null){download(corruptRaw,"赛事原始记录-恢复前备份.json");try{localStorage.removeItem(KEY)}catch{}corruptRaw=null}commit(Cup.create(fields.get("title"),names),"六名选手已随机配对，第一轮开始");$("newDialog").close();if(!externalChange)$("storageNotice").hidden=storageAvailable}catch(error){$("newError").textContent=error.message;$("newError").hidden=false}};
+ $("undoButton").onclick=()=>{try{const history=[...(envelope.undo||[])];if(!history.length)return;const previous=history.pop();Cup.validate(previous);write({format:"llm-go-cup.store.v1",revision:Cup.uid(),savedAt:new Date().toISOString(),tournament:previous,undo:history});drafts.clear();selected=previous.rounds.at(-1).id;render();toast("已撤销上次保存，可更正结果或重新生成配对")}catch(error){toast(error.message)}};
+ addEventListener("beforeunload",event=>{if(drafts.size){event.preventDefault();event.returnValue=""}});
+ $("exportButton").onclick=()=>{if(corruptRaw!==null){download(corruptRaw,"赛事原始记录-待恢复.json");return}if(!envelope)return;const backup={format:"llm-go-cup.backup.v1",exportedAt:new Date().toISOString(),tournament:envelope.tournament};download(JSON.stringify(backup,null,2),envelope.tournament.title.replace(/[\\/:*?"<>|]/g,"_")+"-"+new Date().toISOString().slice(0,10)+".json");toast("备份已导出，可在其他浏览器导入继续")};
+ $("importButton").onclick=()=>$("importFile").click();$("importFile").onchange=async()=>{const file=$("importFile").files[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error("备份文件请小于 2MB");const payload=JSON.parse(await file.text()),isPlan=payload.format==="llm-go-cup.pairing.v1";if(isPlan&&drafts.size)throw Error("请先保存或清除未保存的修改，再导入配对方案");const cup=isPlan?Cup.applyPairingPlan(envelope?.tournament,payload):Cup.migrate(payload.tournament||payload);if(corruptRaw!==null){download(corruptRaw,"赛事原始记录-恢复前备份.json");try{localStorage.removeItem(KEY)}catch{}corruptRaw=null}commit(cup,isPlan?"第四轮配对已调整，前三轮记录完整保留；可撤销恢复原配对":"赛事已导入，可继续四轮瑞士赛；旧决赛如有则保留在归档");if(!externalChange)$("storageNotice").hidden=storageAvailable}catch(error){toast("导入失败："+error.message)}finally{$("importFile").value=""}};
+ addEventListener("storage",event=>{if(event.key!==KEY)return;externalChange=true;notice("赛事已在另一窗口修改。为避免覆盖，本窗口已暂停写入；请载入最新记录后继续。",true);if(envelope)render()});
+ try{const raw=stored();if(raw){const parsed=JSON.parse(raw);if(parsed.format!=="llm-go-cup.store.v1"||!parsed.revision||!Array.isArray(parsed.undo))throw Error("本地记录格式无效");const migrated=parsed.tournament.schema!==Cup.SCHEMA||parsed.undo.some(c=>c.schema!==Cup.SCHEMA),tournament=Cup.migrate(parsed.tournament),undo=parsed.undo.map(c=>Cup.migrate(c));envelope=parsed;if(migrated){try{if(!localStorage.getItem(KEY+".before-swiss4"))localStorage.setItem(KEY+".before-swiss4",raw)}catch{download(raw,"赛事四轮瑞士赛迁移前备份.json")}write({...parsed,revision:Cup.uid(),savedAt:new Date().toISOString(),tournament,undo});notice("已升级为四轮瑞士赛，已有瑞士赛对阵、成绩和撤销记录已保留。"+(tournament.previousFormat?"原决赛记录已归档，不计入新赛制；可继续生成第四轮。":""))}selected=tournament.rounds.at(-1).id;render()}else commit(Cup.create(),"")}
+ catch(error){corruptRaw=stored();notice("本地记录未能读取，原始内容已保留。可导出原始记录、导入有效备份，或新建赛事。原因："+error.message);$("saveState").textContent="需要恢复本地记录";$("undoButton").disabled=true;$("nextButton").disabled=true}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/assessment.schema.json",
+  "title": "Assessment (evaluation method for a competency)",
+  "type": "object",
+  "required": ["assessment_id", "competency_id", "assessment_type", "difficulty", "evaluation_criteria", "related_example_ids"],
+  "additionalProperties": true,
+  "properties": {
+    "assessment_id": {"type": "string", "pattern": "^asm\\.[a-z0-9_.]+$"},
+    "competency_id": {"type": "string"},
+    "assessment_type": {"type": "string", "enum": ["problem_solving", "explained_variation", "game_review", "position_judgment", "counting_task", "first_move_identification"]},
+    "difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
+    "evaluation_criteria": {"type": "string", "minLength": 1},
+    "related_example_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

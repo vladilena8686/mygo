@@ -1,0 +1,13 @@
+{
+  "schema": "llmboard.guided-question.v1",
+  "note": "一次回复只包含一个问题与必要背景。",
+  "question": {
+    "stage": "phenomenon | judgement | reason | conclusion",
+    "prompt": "这块棋现在还有几口气?",
+    "expected_evidence": [
+      "棋盘事实",
+      "学生的判断"
+    ],
+    "allow_answer": false
+  }
+}

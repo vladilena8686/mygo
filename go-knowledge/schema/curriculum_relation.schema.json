@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/curriculum_relation.schema.json",
+  "title": "CurriculumRelation (typed edge between curriculum nodes)",
+  "type": "object",
+  "required": ["relation_id", "source_id", "relation_type", "target_id", "conditions", "source_evidence", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "relation_id": {"type": "string", "pattern": "^crel\\.[a-z0-9_.]+$"},
+    "source_id": {"type": "string"},
+    "relation_type": {"type": "string", "enum": ["contains", "develops", "requires", "recommended_before", "assessed_by", "unlocks", "alternative_to", "reinforces"]},
+    "target_id": {"type": "string"},
+    "conditions": {"type": "string"},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["source_id", "locator"], "additionalProperties": true}},
+    "review_status": {"type": "string", "enum": ["approved", "draft", "disputed", "rejected"]}
+  }
+}

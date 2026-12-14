@@ -1,0 +1,926 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-14",
+  "model_requirement": {
+    "provider_kind": "opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "effort": "max",
+    "note": "???????????????"
+  },
+  "status_values": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "SKIP",
+    "FLAKY",
+    "NOT RUN",
+    "N/A"
+  ],
+  "groups": {
+    "agents": "???????? (?? ?5.1 ???)",
+    "backend": "???? unittest discover",
+    "frontend": "web/*.js ??????? Node ??",
+    "browser": "Python Playwright ???????"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "blank",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "S02",
+      "title": "??????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "legacy",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "S03",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "standard",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "S04",
+      "title": "??????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "standard",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "S05",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "blank",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M01",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M02",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M03",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M04",
+      "title": "Harness ???",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M05",
+      "title": "??",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M06",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "M07",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "R01",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "R",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "R02",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "R",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "R03",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "R",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "R04",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "R",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "P01",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "P02",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "P03",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "B01",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "B02",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "B03",
+      "title": "Harness ??",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "B04",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C01",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C02",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C03",
+      "title": "????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C04",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C05",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C06",
+      "title": "??????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C07",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "C08",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X01",
+      "title": "??? CLI",
+      "group": "feature",
+      "layers": [
+        "B",
+        "CLI",
+        "E"
+      ],
+      "sample": "legacy",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X02",
+      "title": "HTTP ???",
+      "group": "feature",
+      "layers": [
+        "B",
+        "HTTP"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X03",
+      "title": "KataGo",
+      "group": "feature",
+      "layers": [
+        "B",
+        "ENGINE"
+      ],
+      "sample": "G",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X04",
+      "title": "?????",
+      "group": "feature",
+      "layers": [
+        "B"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X05",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "B",
+        "local"
+      ],
+      "sample": "P",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X06",
+      "title": "??????",
+      "group": "feature",
+      "layers": [
+        "DESKTOP"
+      ],
+      "sample": "standard",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "X07",
+      "title": "???????",
+      "group": "feature",
+      "layers": [
+        "F",
+        "E"
+      ],
+      "sample": "standard",
+      "priority": "P1",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "????????????????????????"
+    },
+    {
+      "id": "MA01",
+      "title": "????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA02",
+      "title": "???????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA03",
+      "title": "???? RF-13",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA04",
+      "title": "????????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA05",
+      "title": "???????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA06",
+      "title": "????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA07",
+      "title": "????????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA08",
+      "title": "????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA09",
+      "title": "????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA10",
+      "title": "?????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA11",
+      "title": "???????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA12",
+      "title": "?????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA13",
+      "title": "???????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA14",
+      "title": "???? RF-14",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA15",
+      "title": "?????",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "MA16",
+      "title": "?? Harness ??",
+      "group": "multi-agent",
+      "layers": [
+        "B",
+        "F",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??????/????/????/??/????????"
+    },
+    {
+      "id": "L1",
+      "title": "????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    },
+    {
+      "id": "L2",
+      "title": "????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    },
+    {
+      "id": "L3",
+      "title": "?????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    },
+    {
+      "id": "L4",
+      "title": "?????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    },
+    {
+      "id": "L5",
+      "title": "????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    },
+    {
+      "id": "L6",
+      "title": "?????",
+      "group": "real-model",
+      "layers": [
+        "REAL",
+        "B",
+        "E"
+      ],
+      "sample": "C",
+      "priority": "P0",
+      "status": "NOT RUN",
+      "evidence": "",
+      "failure_condition": "??? opencode-go/deepseek-v4.1-flash/effort=max ???????????"
+    }
+  ],
+  "last_runs": {
+    "all_offline": "qa/reports/20261214-173722/summary.json",
+    "browser_smoke": "qa/reports/20261214-162023-browser-smoke/browser-smoke.json",
+    "real_model_smoke": "qa/reports/20261214-155042-real-model/real-model-smoke.json",
+    "real_l2": "qa/reports/20261214-real-l2-run2/real-l2.json",
+    "real_l2_deepseek": "qa/reports/20261214-real-l2-deepseek/real-l2.json"
+  }
+}

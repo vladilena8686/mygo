@@ -1,0 +1,57 @@
+{
+  "schema": "llmboard.life-fixture.pair-ab.v1",
+  "id": "pair-ab-user-2026-12-11",
+  "source": {
+    "images": [
+      "docs/assets/life-detector/pair-a-alive.png",
+      "docs/assets/life-detector/pair-b-clean-kill.png"
+    ],
+    "transcription": "方案 §2.1 已转录可见坐标 (19路, 跳过I, 19线在上)",
+    "white_common": ["O18", "P18", "Q19", "Q17", "R17", "S17", "S16"],
+    "black_a": ["O19", "N18", "N17", "O17", "P17", "Q16", "R16", "S15", "R14"],
+    "black_b_extra": ["N19"],
+    "labels_from_user": {"A": "alive", "B": "clean_killable"}
+  },
+  "conditions_status": "pending_owner_full_sgf",
+  "conditions_note": "题主已选择提供完整 SGF; 在 SGF 到位前, 行棋方/目标范围/局部边界/允许弃子均未固定, 不得由求解器推测补齐 (方案 §2.3)。",
+  "sgf_a": null,
+  "sgf_b": null,
+  "attempted_semantics_unverified": [
+    {
+      "semantics": "target=all seven white stones, black to move, declared_local_game (pad=1 dependency region, candidate depth<=2)",
+      "result_a": "force_clean_capture proven (dead)",
+      "result_b": "force_clean_capture proven (dead)",
+      "matches_labels": false,
+      "note": "两图同判, N19 差异不进入候选集; 与用户标签矛盾, 仅记录为失败基线, 不是正式题面。"
+    },
+    {
+      "semantics": "target=all seven white stones, white to move, declared_local_game",
+      "result_a": "clean capture refuted (prevention, not Benson-stable)",
+      "result_b": "clean capture refuted (prevention, not Benson-stable)",
+      "matches_labels": false,
+      "note": "两图同判阻止提净, 与 B 可净杀标签矛盾。"
+    },
+    {
+      "semantics": "target=all seven white stones, black to move, declared_local_game pad=1, candidate_mode=contact_liberties (弱接触链的气纳入候选, 含 N19 提 O19)",
+      "result_a": "clean capture refuted (position unresolved: prevention, not Benson-stable), certificate verified, 130590 nodes",
+      "result_b": "unknown (budget_exhausted, 904192 nodes / 181s)",
+      "matches_labels": false,
+      "note": "题主指出关键反驳: 白 N19 直提 O19/P19 (旧候选生成够不到该点)。新模式修复了根因并使 A 不再被判可净杀, 但 B 未在固化预算内证明, 且 A 的状态仍是 unresolved 而非 Benson 净活终点。LD-01 未完成, 等待完整 SGF 后用同一通用路径验收。"
+    }
+  ],
+  "katago_cross_check": {
+    "method": "题面裁剪到小棋盘 (保留右上真实盘边) + KataGo analysis ownership; 指标=目标白子点 ownership 均值 (黑视角正值)。engine_reviewed 级别交叉核验, 不是证明。",
+    "rows": [
+      {"size": 19, "turn": "b", "visits": 811, "a_target_ownership": -0.800, "b_target_ownership": 0.096, "a_score_lead_black": 26.6, "b_score_lead_black": 38.6},
+      {"size": 13, "turn": "b", "visits": 811, "a_target_ownership": -0.786, "b_target_ownership": 0.110, "a_score_lead_black": 25.4, "b_score_lead_black": 36.7},
+      {"size": 13, "turn": "w", "visits": 1511, "a_target_ownership": -0.786, "b_target_ownership": 0.119, "a_score_lead_black": 10.4, "b_score_lead_black": 21.8},
+      {"size": 9, "turn": "b", "visits": 811, "a_target_ownership": -0.910, "b_target_ownership": -0.512, "a_score_lead_black": 39.1, "b_score_lead_black": 41.8},
+      {"size": 9, "turn": "w", "visits": 1511, "a_target_ownership": -0.828, "b_target_ownership": 0.173, "a_score_lead_black": 11.8, "b_score_lead_black": 25.1},
+      {"size": 7, "turn": "b", "visits": 1511, "a_target_ownership": -0.982, "b_target_ownership": -0.769, "a_score_lead_black": 8.6, "b_score_lead_black": 12.0, "note": "7 路裁剪过小, 两图同为白 ownership, 不区分"},
+      {"size": 11, "turn": "b", "visits": 1211, "a_target_ownership": -0.804, "b_target_ownership": -0.021, "a_score_lead_black": 29.4, "b_score_lead_black": 40.4, "note": "过渡带: B 仅 borderline, 未转正"},
+      {"size": 15, "turn": "b", "visits": 1211, "a_target_ownership": -0.805, "b_target_ownership": 0.063, "a_score_lead_black": 25.5, "b_score_lead_black": 37.2, "note": "留多: ownership 仍分开, 但首选着已飘到棋形外 (C12/M4), 杀棋聚焦变弱"}
+    ],
+    "reading": "9/13 路裁剪下 A 的白子点 ownership 深度为负 (白)、B 转正 (黑), 形势分领先差约 11-13 目, 与标签方向一致; 7 路不区分。阈值 (mean < -0.5 活 / > 0 死) 为经验启发, 已实现为 llmboard/life_probe.small_board_probe 并有引擎可用性跳过的回归测试。\n\n留白权衡 (题主经验 + 实测): 裁剪须给棋形周围留足空余 (本形约 2-3 线边距, 即 9-13 路), 留少 (7 路) 边界把逃路墙死/语义反转导致不分或反向; 留多 (>=15 路) 棋形外别处的价值把首选着带走 (top moves 飘到 C12/M4 等远处), 杀棋聚焦变弱。本形甜区 9-13 路, 依题面形状大小按 bbox+2~3 线边距取方盘。"
+  },
+  "acceptance": "LD-01: SGF 固定后同一通用求解路径须 A 活 (force_stable_life proven 且证书核验通过) 与 B 净杀 (force_clean_capture proven 且证书核验通过), 不得按坐标特判。KataGo 交叉核验只作 engine_reviewed 对照, 不能代替上述证明。"
+}

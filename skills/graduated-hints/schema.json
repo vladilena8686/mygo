@@ -1,0 +1,25 @@
+{
+  "schema": "llmboard.hint-ladder.v1",
+  "note": "提示从指方向到指位置, 逐级更具体。",
+  "levels": [
+    {
+      "level": 1,
+      "kind": "direction",
+      "text": "先找出黑棋的相邻空点。"
+    },
+    {
+      "level": 2,
+      "kind": "scope",
+      "text": "边上少了一个方向, 气往往只有一两个。"
+    },
+    {
+      "level": 3,
+      "kind": "position",
+      "text": "黑棋在 A5, 它唯一的气在 A4。"
+    }
+  ],
+  "limits": {
+    "max_levels": 3,
+    "min_levels": 2
+  }
+}

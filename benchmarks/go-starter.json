@@ -1,0 +1,47 @@
+{
+  "id": "go-starter-v1",
+  "problems": [
+    {
+      "id": "capture-center",
+      "topic": "提子",
+      "question": "黑先。哪一手能提掉 D4 的白子？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[B]AB[cf][ef][de]AW[df])",
+      "answers": ["D3"]
+    },
+    {
+      "id": "capture-edge-chain",
+      "topic": "提子",
+      "question": "白先。哪一手能提掉 B2 和 B3 的两枚黑子？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[W]AB[bh][bg]AW[ah][ch][ag][cg][bf])",
+      "answers": ["B1"]
+    },
+    {
+      "id": "connect-in-atari",
+      "topic": "连接",
+      "question": "黑先。走哪里可以让被打吃的 D4 黑子在这一手直接连上 D6 的黑子？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[B]AB[df][dd]AW[cf][ef][dg])",
+      "answers": ["D5"]
+    },
+    {
+      "id": "capture-two-chains",
+      "topic": "提子",
+      "question": "黑先。哪一手能同时提掉 C3 和 E3 两处的白子？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[B]AB[bg][ch][cf][fg][eh][ef]AW[cg][eg])",
+      "answers": ["D3"]
+    },
+    {
+      "id": "ko-and-capture",
+      "topic": "劫争",
+      "question": "黑刚在 D5 提了一枚白子，轮到白下。白方若要用一手合法着法立刻提掉至少一枚黑子，应下在哪里？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[B]AB[cf][ef][dg][gc]AW[df][dd][ce][ee][fc][hc][gb];B[de])",
+      "answers": ["G6"]
+    },
+    {
+      "id": "snapback",
+      "topic": "倒扑",
+      "question": "白刚在 A2 提了一枚黑子，轮到黑下。哪一手能立刻反提三枚白子？",
+      "sgf": "(;FF[4]GM[1]SZ[9]RU[Chinese]PL[B]AB[ag][bg][ch][ci]AW[bh][bi];B[ai];W[ah])",
+      "answers": ["A1"]
+    }
+  ]
+}

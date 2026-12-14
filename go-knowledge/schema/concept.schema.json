@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/concept.schema.json",
+  "title": "Go Concept (concept layer, separated from Term layer)",
+  "type": "object",
+  "required": ["concept_id", "category", "canonical_term_id", "definition_zh", "definition_en", "mechanism", "preconditions", "success_conditions", "failure_conditions", "countermeasures", "common_misconceptions", "related_concepts", "examples", "source_evidence", "knowledge_status", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "concept_id": {"type": "string", "pattern": "^go\\.[a-z_]+\\.[a-z0-9_]+$"},
+    "category": {"type": "string", "enum": ["fundamental", "tactical_technique", "capture_technique", "shape_pattern", "strategic_principle", "life_and_death", "game_phase"]},
+    "canonical_term_id": {"type": "string"},
+    "definition_zh": {"type": "string", "minLength": 1},
+    "definition_en": {"type": "string", "minLength": 1},
+    "mechanism": {"type": "string", "minLength": 1},
+    "action_sequence": {"type": "array", "items": {"type": "string"}},
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "success_conditions": {"type": "array", "items": {"type": "string"}},
+    "failure_conditions": {"type": "array", "items": {"type": "string"}},
+    "countermeasures": {"type": "array", "items": {"type": "string"}},
+    "common_misconceptions": {"type": "array", "items": {"type": "string"}},
+    "distinguishing_features": {"type": "array", "items": {"type": "string"}},
+    "related_concepts": {"type": "array", "items": {"type": "string"}},
+    "examples": {"type": "array", "items": {"type": "string"}},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "knowledge_status": {"type": "string", "enum": ["verified", "draft", "disputed"]},
+    "review_status": {"type": "string", "enum": ["approved", "draft", "disputed", "rejected"]}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "locator"],
+      "additionalProperties": true,
+      "properties": {
+        "source_id": {"type": "string"},
+        "locator": {"type": "string"},
+        "supports": {"type": "string"}
+      }
+    }
+  }
+}

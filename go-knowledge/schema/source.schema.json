@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/source.schema.json",
+  "title": "Source evidence record",
+  "type": "object",
+  "required": ["source_id", "title", "author_or_org", "url", "language", "source_type", "reliability_level"],
+  "additionalProperties": true,
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^src\\.[a-z0-9_.]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "author_or_org": {"type": "string"},
+    "url": {"type": "string"},
+    "publication_date": {"type": "string"},
+    "language": {"type": "string", "enum": ["zh", "en", "ja", "multiple"]},
+    "source_type": {"type": "string", "enum": ["official_rules", "textbook", "teaching_org", "terminology_reference", "professional_commentary", "community_glossary", "internal_code", "constructed"]},
+    "license": {"type": "string"},
+    "access_date": {"type": "string"},
+    "reliability_level": {"type": "string", "enum": ["high", "medium", "low"]}
+  }
+}

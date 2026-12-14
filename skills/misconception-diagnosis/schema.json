@@ -1,0 +1,19 @@
+{
+  "schema": "llmboard.misconception.v1",
+  "categories": [
+    "fact",
+    "concept",
+    "order",
+    "goal",
+    "calculation"
+  ],
+  "report": {
+    "concept_ids": [
+      "liberties"
+    ],
+    "category": "fact",
+    "evidence": "学生把两口气的棋当成一口气",
+    "action": "回到盘面, 让他自己数一遍",
+    "retry": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "go-knowledge/relation.schema.json",
+  "title": "Typed relationship (first-class graph edge)",
+  "type": "object",
+  "required": ["relation_id", "source_id", "relation_type", "target_id", "conditions", "explanation", "source_evidence", "confidence", "review_status"],
+  "additionalProperties": true,
+  "properties": {
+    "relation_id": {"type": "string", "pattern": "^rel\\.[a-z0-9_.]+$"},
+    "source_id": {"type": "string"},
+    "relation_type": {"type": "string", "enum": ["is_a", "part_of", "uses_mechanism", "related_to", "similar_to", "contrasted_with", "often_confused_with", "variant_of", "requires_concept", "works_when", "fails_when", "countered_by", "enables", "leads_to", "involves_pattern", "learning_prerequisite", "recommended_before", "develops_skill", "assessed_by", "illustrated_by", "teaches", "occurs_in_phase", "applies_to_position", "associated_with_shape", "demonstrated_by"]},
+    "target_id": {"type": "string"},
+    "conditions": {"type": "string"},
+    "explanation": {"type": "string", "minLength": 1},
+    "source_evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["source_id", "locator"], "additionalProperties": true, "properties": {"source_id": {"type": "string"}, "locator": {"type": "string"}, "supports": {"type": "string"}}}},
+    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    "review_status": {"type": "string", "enum": ["approved", "draft", "disputed", "rejected"]}
+  }
+}

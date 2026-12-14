@@ -1,0 +1,80 @@
+# --- 个人 / 运行时数据（绝不入库） ---
+.llmboard/
+player_runs/
+games/
+records/
+shots/
+xingzhen/
+.workbuddy/
+BangDream_MyGO_*/
+/E*game.sgf
+/E*game.state.txt
+/赛事记录/
+/go-bench-*.json
+/questions.json
+/answers.json
+/report.json
+/model-report.json
+/beginner-test-report-*.md
+/benchmarks/public/
+/go-knowledge/local-data/
+/web/rana-5star.png
+/docs/assets/
+/docs/mygo-design/
+/docs/build_ppt.py
+/docs/*ppt-draft.md
+/docs/*-report.md
+/docs/p6-handoff.md
+/mermaid-diagram.png
+/tests/fixtures/life/bank-selection-*.json
+
+# --- 构建产物 / 发布包 ---
+/dist/
+GoStudio-Portable/
+GoStudio-Portable.zip
+*.spec
+build/
+
+# --- 测试证据（体积大，按需单独归档） ---
+qa/reports/
+
+# --- 密钥与个人配置 ---
+opencode_api-key.txt
+password.txt
+phonenumber.txt
+*api-key*.txt
+*.key
+*.pem
+llmboard.json
+llmboard.local.json
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.db
+*.sgf
+*.state.txt
+*.pfx
+*.p12
+*.token
+*credentials*.json
+*secrets*.json
+
+# --- Python / Node ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# --- 大体积文档二进制（需要时用 Release/LFS 单独分发） ---
+docs/*.pptx
+docs/*.pdf
+
+# --- 系统与编辑器 ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
