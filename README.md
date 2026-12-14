@@ -1,5 +1,9 @@
 # mygo · 基于大语言模型的围棋教学系统
 
+**简体中文** | [English](README.en.md)
+
+mygo is an AI tutor for Go beginners. Go Bench and LLM matches help developers select models for teaching.
+
 mygo 面向围棋初学者，支持学习规划、交互式课程、习题辅导与棋谱复盘。项目的核心目标是让大语言模型能够结合真实棋局和学员的作答记录，组织课程、解释着法并安排后续练习。
 
 **模型选型是教学系统设计的第一步。** 教练需要准确识别棋盘局面，在连续变化中保持判断一致，还要根据学员的理解程度调整讲解。mygo 通过 **Go Bench** 和 **LLM 对弈** 比较候选模型的围棋能力，为选择教学模型提供依据。
